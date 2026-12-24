@@ -110,5 +110,28 @@
       "n_graded": 1
     },
     "score": -7.233333333333333
+  },
+  {
+    "tag": "a6.0_k64_L18-19",
+    "layers": [
+      18,
+      19
+    ],
+    "alpha": 6.0,
+    "k": 64,
+    "summary": {
+      "n": 24,
+      "hit_cap_rate": 1.0,
+      "early_repeat_rate": 0.875,
+      "boxed_rate": 0.25,
+      "finished_clean_rate": 0.0,
+      "mean_tokens": 512.0,
+      "mean_max_8gram": 3.2916666666666665,
+      "mean_first_repeat_at": 316.14285714285717,
+      "no_repeat_rate": 0.125,
+      "math_verify_rate": 0.0,
+      "n_graded": 2
+    },
+    "score": -0.907297619047619
   }
 ]
