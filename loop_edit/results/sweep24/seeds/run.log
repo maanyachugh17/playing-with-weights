@@ -6,3 +6,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=137 m8=3 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=433 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=481 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=192 m8=4 boxed=False
