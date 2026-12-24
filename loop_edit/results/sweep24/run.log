@@ -118,3 +118,8 @@ a8.0_k64_L18-19: score=-0.891 {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate'
 [6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=105 m8=410 boxed=False
 [7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=495 m8=4 boxed=False
 [8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=117 m8=30 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=156 m8=16 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=171 m8=37 boxed=True
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=111 m8=40 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=143 m8=23 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=80 m8=89 boxed=False
