@@ -12,19 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
+from .metrics import boxed_contents
+
 HERE = Path(__file__).resolve().parent
-
-
-def boxed_contents(text: str) -> list[str]:
-    out = []
-    for m in re.finditer(r"\\boxed\s*\{", text):
-        i, depth = m.end(), 1
-        while i < len(text) and depth:
-            depth += {"{": 1, "}": -1}.get(text[i], 0)
-            i += 1
-        if depth == 0:
-            out.append(text[m.end(): i - 1])
-    return out
 
 
 def gold_answer(row: dict) -> str | None:
