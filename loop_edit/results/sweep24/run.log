@@ -27,3 +27,14 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [19/24] gsm8k-1130 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
 [20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=378 m8=3 boxed=True
 [21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=378 m8=3 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=275 m8=6 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=291 m8=4 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+base {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate': 0.75, 'boxed_rate': 0.16666666666666666, 'finished_clean_rate': 0.0, 'mean_tokens': 512.0, 'mean_max_8gram': 3.2916666666666665, 'mean_first_repeat_at': 304.44444444444446, 'no_repeat_rate': 0.25, 'math_verify_rate': 0.0, 'n_graded': 1} score -0.8056944444444443
+=== EDIT a8.0_k64_L23-22 ===
+[1/24] gsm8k-212 tokens=439 hit_cap=False early=True first_rep=233 m8=206 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=103 m8=47 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=114 m8=261 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=86 m8=429 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=207 m8=12 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=261 m8=9 boxed=False
