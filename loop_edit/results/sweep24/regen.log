@@ -11,3 +11,4 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [5/20] gsm8k-268 tokens=261 hit_cap=False early=True first_rep=261 m8=3 boxed=False
 [6/20] gsm8k-13 tokens=212 hit_cap=False early=True first_rep=212 m8=3 boxed=False
 [7/20] gsm8k-172 tokens=548 hit_cap=False early=True first_rep=548 m8=3 boxed=False
+[8/20] gsm8k-57 tokens=501 hit_cap=False early=True first_rep=501 m8=3 boxed=True
