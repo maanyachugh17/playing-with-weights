@@ -85,3 +85,13 @@ a8.0_k64_L23-22: score=-6.456 {'n': 24, 'hit_cap_rate': 0.9166666666666666, 'ear
 a8.0_k64_L21-20: score=-0.899 {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate': 0.75, 'boxed_rate': 0.125, 'finished_clean_rate': 0.0, 'mean_tokens': 512.0, 'mean_max_8gram': 3.5833333333333335, 'mean_first_repeat_at': 296.55555555555554, 'no_repeat_rate': 0.25, 'math_verify_rate': 0.0, 'n_graded': 2}
 === EDIT a8.0_k64_L18-19 ===
 [1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=288 m8=5 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=150 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=511 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=302 m8=3 boxed=True
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=231 m8=4 boxed=True
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=252 m8=5 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=230 m8=3 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=343 m8=4 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=332 m8=3 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=484 m8=3 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=221 m8=3 boxed=False
