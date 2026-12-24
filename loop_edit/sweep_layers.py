@@ -22,6 +22,7 @@ from .generate import generate_dataset, load_model_and_tokenizer
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
+OUT = RESULTS
 
 
 def score(summary: dict) -> float:
@@ -46,10 +47,17 @@ def main():
     ap.add_argument("--alpha", type=float, default=8.0)
     ap.add_argument("--k", type=int, default=64)
     ap.add_argument("--seed", type=int, default=100)
+    ap.add_argument("--sweep-file", default="split_sweep.jsonl", help="prompt set under results/")
+    ap.add_argument("--directions", default=None, help="directions.npz path (default: results/directions.npz)")
+    ap.add_argument("--out-dir", default=None, help="write outputs here (default: results/); keeps older runs intact")
     args = ap.parse_args()
     from .generate import resolve_device
 
     device = resolve_device(args.device)
+
+    global OUT
+    OUT = Path(args.out_dir) if args.out_dir else RESULTS
+    OUT.mkdir(parents=True, exist_ok=True)
 
     loc = json.loads((RESULTS / "localization.json").read_text())
     combined = loc["combined"]
@@ -74,17 +82,17 @@ def main():
     print("Layer sets to sweep:", layer_sets, flush=True)
 
     # Load directions from npz
-    dirs = np.load(RESULTS / "directions.npz")
+    dirs = np.load(Path(args.directions) if args.directions else RESULTS / "directions.npz")
     u_all = {}
     for k in dirs.files:
         if k.startswith("u_layer_"):
             u_all[int(k.split("_")[-1])] = dirs[k]
 
-    sweep_problems = load_jsonl(RESULTS / "split_sweep.jsonl")
+    sweep_problems = load_jsonl(RESULTS / args.sweep_file)
     model, tok = load_model_and_tokenizer(args.model, device=device)
 
     # Base baseline (no edit), no early-stop
-    base_path = RESULTS / "sweep_layers_base.jsonl"
+    base_path = OUT / "sweep_layers_base.jsonl"
     if base_path.exists():
         base_path.unlink()
     print("=== BASE (no early-stop) ===", flush=True)
@@ -112,7 +120,7 @@ def main():
         tag = f"a{args.alpha}_k{args.k}_L{'-'.join(map(str, layers))}"
         print(f"=== EDIT {tag} ===", flush=True)
         backups = apply_edit_to_model(model, edits)
-        out = RESULTS / f"sweep_layers_{tag}.jsonl"
+        out = OUT / f"sweep_layers_{tag}.jsonl"
         if out.exists():
             out.unlink()
         rows = generate_dataset(
@@ -155,7 +163,7 @@ def main():
             tag = f"a{alpha}_k{args.k}_L{'-'.join(map(str, layers))}"
             print(f"=== REFINE {tag} ===", flush=True)
             backups = apply_edit_to_model(model, edits)
-            out = RESULTS / f"sweep_layers_{tag}.jsonl"
+            out = OUT / f"sweep_layers_{tag}.jsonl"
             if out.exists():
                 out.unlink()
             rows = generate_dataset(
@@ -197,12 +205,12 @@ def main():
             "device": device,
         },
     }
-    (RESULTS / "layer_sweep_report.json").write_text(json.dumps(report, indent=2, default=float), encoding="utf-8")
+    (OUT / "layer_sweep_report.json").write_text(json.dumps(report, indent=2, default=float), encoding="utf-8")
     if "edits" in best:
         from .edit import save_edit_spec
 
         save_edit_spec(
-            RESULTS / "frozen_edit.json",
+            OUT / "frozen_edit.json",
             {
                 "model_id": args.model,
                 "method": "early_late_diff_of_means_top_writers",
