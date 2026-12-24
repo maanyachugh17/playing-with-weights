@@ -21,8 +21,14 @@ def load(path):
 
 def metrics(rows):
     s = summarize_rows(rows)
+    first = s["mean_first_repeat_at"] or 0.0
+    # Composite without the boxed/finished_clean terms: has_boxed matches an *empty*
+    # \\boxed{} echoed from the prompt inside the thinking, so it is not an answer signal.
+    score_nb = (s.get("no_repeat_rate", 0.0) + 0.002 * first - s["hit_cap_rate"]
+                - 0.05 * s["mean_max_8gram"] - s["early_repeat_rate"])
     return {
         "score": score(s),
+        "score_no_boxed": score_nb,
         "early_repeat": s["early_repeat_rate"],
         "no_repeat": s.get("no_repeat_rate", 0.0),
         "boxed": s["boxed_rate"],

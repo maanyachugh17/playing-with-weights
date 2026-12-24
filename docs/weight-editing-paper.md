@@ -100,6 +100,14 @@ Layer sets swept at α=8, k=64: `{23,22}`, `{21,20}`, `{18,19}`, `{23,22,21,20}`
 
 Short GRPO-style mask train: see Appendix B and `deletion_tuning/results/phase2_report.json` (filled after train).
 
+### 4.4 What the metrics can and cannot measure
+
+Three limitations shape every claim below; the first was discovered late (during the \(n=24\) reanalysis) and invalidates a metric we reported earlier in this draft.
+
+1. **`boxed_rate` is not an answer metric.** It counts any occurrence of the regex `\\boxed{` in the generation. In our runs essentially every match is an **empty `\boxed{}`** that the model writes while restating the prompt's formatting instruction inside its thinking ("final answer in `\boxed{}`"). In the \(n=24\) sweep (512 tokens) **no config—base included—produces a single non-empty `\boxed{}`** (0/24 everywhere), and a correct-answer check against the gold labels (`loop_edit/boxed_correct.py`) is likewise 0/24 for every config. In the 4096-token smoke runs, 10/25 base and 8/25 edited generations match the regex, but only 2/25 (base) and 1/25 (edited) contain a non-empty boxed answer and each of those is correct. Reported boxed rates, `finished_clean` (which requires a boxed match) and the boxed terms of the composite score therefore reflect prompt echo, not task success. We keep the early tables for transparency but do not base any claim on them.
+2. **Exit-rate / hit-cap cannot discriminate at these budgets.** Under 512 tokens the base model hits the cap on every prompt and essentially never closes `</think>` (1 of 168 sweep generations does), so "did the model exit the loop" is not observable. A correct-boxed-answer metric inherits this: it requires the model to finish reasoning, which does not happen inside the budget. Raising the budget (we did 4096 on XPU) gives a handful of finishes, far too few for a comparison at \(n=25\).
+3. **The metrics that remain valid are loop-structure metrics** that do not depend on finishing: early-repeat rate, no-repeat rate, mean first-repeat index and mean max 8-gram count. They measure repetition dynamics, not whether the model reaches a correct answer. Our conclusions therefore concern *repetition behavior within a capped budget*, not task accuracy. We re-ran the composite without its boxed terms (`score_no_boxed`, §5.3.2); the conclusions are unchanged.
+
 ---
 
 ## 5. Results
@@ -110,7 +118,7 @@ Short GRPO-style mask train: see Appendix B and `deletion_tuning/results/phase2_
 | --- | --- |
 | Hit-cap rate | 0.10 |
 | Early-repeat rate (threshold 3 on 8-grams) | 0.90 |
-| Boxed rate | 0.25 |
+| Boxed rate (prompt echo; see §4.4) | 0.25 |
 | Finished-clean rate | 0.00 |
 | Mean tokens (with early-stop) | 330.4 |
 
@@ -134,7 +142,7 @@ Top residual gaps: layers **23 > 22 > 21 > 20 > 19 > 18 > … > 15**. Layer 15 a
 | α=8 k=64 L23–22 | 1.000 | 0.000 | 184.8 | **128.3** | 0.00 | −7.918 |
 | α=8 k=64 L23–22–21–20 | 1.000 | 0.000 | 205.0 | **213.1** | 0.00 | −12.25 |
 
-The \(n=8\) sweep selected **{21, 20}, α = 8, k = 64** (top writers along our \(u\)), which we froze: it had a lower early-repeat rate (0.875 vs 1.0) and a non-zero no-repeat rate (0.125 vs 0.0). Note that this is a single prompt flipping (one of eight) on a single sample per prompt. Editing gap-leading layers 23/22 at the same budget induced *tighter* verbatim loops (huge `mean_max_8gram`).
+(The `boxed` column here and in the next table is prompt echo, §4.4, and the `score` includes it.) The \(n=8\) sweep selected **{21, 20}, α = 8, k = 64** (top writers along our \(u\)), which we froze: it had a lower early-repeat rate (0.875 vs 1.0) and a non-zero no-repeat rate (0.125 vs 0.0). Note that this is a single prompt flipping (one of eight) on a single sample per prompt. Editing gap-leading layers 23/22 at the same budget induced *tighter* verbatim loops (huge `mean_max_8gram`).
 
 #### 5.3.2 Extended sweep (\(n=24\)): the win does not replicate
 
@@ -150,7 +158,7 @@ Same candidate sets, α, k, directions, seed and token budget; the prompt set is
 | α=8 k=64 L23–22 | 1.000 | 0.000 | 179.4 | **100.5** | 0.083 | −6.456 |
 | α=8 k=64 L23–22–21–20 | 1.000 | 0.000 | 193.8 | **114.9** | 0.083 | −7.233 |
 
-No edit beats base (`beats_base: false`). Hit-cap is 1.00 for every config except {23,22} (0.92), and finished-clean is 0.00 everywhere, including base. The script's best edit is {18,19} at α=8, but its score is within noise of base.
+No edit beats base (`beats_base: false`; `boxed` is prompt echo, §4.4). Hit-cap is 1.00 for every config except {23,22} (0.92), and finished-clean is 0.00 everywhere, including base. The script's best edit is {18,19} at α=8, but its score is within noise of base.
 
 Splitting the 24 prompts shows where the \(n=8\) result came from. The 8 original prompts reproduce the earlier table exactly (same seed, same numbers), so the rerun is faithful; the 16 fresh prompts then give the held-out test of the selected edit:
 
@@ -163,18 +171,20 @@ Splitting the 24 prompts shows where the \(n=8\) result came from. The 8 origina
 | Fresh 16 | L18–19 | 0.750 | 0.250 | 3.06 | 0.188 | −0.710 |
 | Fresh 16 | L23–22 | 1.000 | 0.000 | 86.6 | 0.125 | −5.725 |
 
-On fresh problems the frozen {21,20} edit is *worse* than base on score, early-repeat rate, no-repeat rate, boxed rate and 8-gram severity. The apparent n=8 improvement was selection on a tiny, noisy set (a winner's-curse effect over ~7 candidates), not a robust effect. The one result that replicates across both sweeps and both subsets is that editing layers 23/22 is harmful.
+On fresh problems the frozen {21,20} edit is *worse* than base on score, early-repeat rate, no-repeat rate and 8-gram severity (the `boxed` column is not a valid signal, §4.4). The apparent n=8 improvement was selection on a tiny, noisy set (a winner's-curse effect over ~7 candidates), not a robust effect. The one result that replicates across both sweeps and both subsets is that editing layers 23/22 is harmful.
 
 **Paired bootstrap (what the \(n=24\) data can and cannot rule out).** Resampling the 24 prompts with replacement (10,000 draws, edit and base paired on the same prompts, composite score recomputed each draw; `loop_edit/bootstrap_sweep.py`, `sweep24/bootstrap_report.json`), differences from base are:
 
-| Config (α=8, k=64) | Δ score [95% CI] | Δ early_repeat [95% CI] | Δ boxed [95% CI] | Δ mean_max_8gram [95% CI] |
+| Config (α=8, k=64) | Δ score [95% CI] | Δ score, no boxed terms [95% CI] | Δ early_repeat [95% CI] | Δ mean_max_8gram [95% CI] |
 | --- | --- | --- | --- | --- |
-| L21–20 | −0.09 [−0.55, +0.36] | 0.00 [−0.21, +0.21] | −0.04 [−0.17, +0.08] | +0.3 [−0.3, +0.9] |
-| L18–19 | −0.09 [−0.44, +0.27] | +0.08 [−0.08, +0.25] | +0.04 [0.00, +0.13] | 0.0 [−0.3, +0.3] |
-| L23–22 | **−5.65 [−8.37, −3.31]** | **+0.25 [+0.08, +0.42]** | −0.08 [−0.25, +0.08] | **+97 [+51, +150]** |
-| L23–22–21–20 | **−6.43 [−9.47, −3.69]** | **+0.25 [+0.08, +0.42]** | −0.08 [−0.29, +0.13] | **+112 [+60, +168]** |
+| L21–20 | −0.09 [−0.55, +0.36] | −0.03 [−0.43, +0.35] | 0.00 [−0.21, +0.21] | +0.3 [−0.3, +0.9] |
+| L18–19 | −0.09 [−0.44, +0.27] | −0.15 [−0.47, +0.16] | +0.08 [−0.08, +0.25] | 0.0 [−0.3, +0.3] |
+| L23–22 | **−5.65 [−8.37, −3.31]** | **−5.53 [−8.17, −3.22]** | **+0.25 [+0.08, +0.42]** | **+97 [+51, +150]** |
+| L23–22–21–20 | **−6.43 [−9.47, −3.69]** | **−6.30 [−9.21, −3.67]** | **+0.25 [+0.08, +0.42]** | **+112 [+60, +168]** |
 
-Only the 23/22-containing edits are distinguishable from base. For L21–20 and L18–19 every interval comfortably spans zero, so we find **no evidence of a benefit but cannot exclude a modest one**: the L21–20 score interval (up to +0.36) still contains the +0.27 gap that the \(n=8\) sweep first showed. The conclusion is therefore "the originally observed improvement is not confirmed" rather than "the edit has no effect". Intervals are wide because each prompt contributes one sampled generation and rate metrics move in steps of 1/24 (~4 points).
+Only the 23/22-containing edits are distinguishable from base. For L21–20 and L18–19 every interval comfortably spans zero, so we find **no evidence of a benefit but cannot exclude a modest one**: the L21–20 score interval (up to +0.36) still contains the +0.27 gap that the \(n=8\) sweep first showed. The conclusion is therefore "the originally observed improvement is not confirmed" rather than "the edit has no effect". Intervals are wide because each prompt contributes one sampled generation and rate metrics move in steps of 1/24 (~4 points). Dropping the boxed terms from the composite (column 3) does not change any conclusion.
+
+**Correct-boxed-answer analysis (zero extra compute).** We also graded the saved generations against the gold answers (GSM8K `####` value; MATH last `\boxed{}` in the reference solution), counting a generation as successful if *any* non-empty boxed answer is correct, whether or not it keeps generating afterward (`loop_edit/boxed_correct.py`, `sweep24/boxed_correct_report.json`). The result is **0/24 for the base and for every edit**, because no sweep generation contains a non-empty boxed answer (§4.4). This metric is the right target but is structurally unobservable at a 512-token budget, so it provides no evidence either way.
 
 ### 5.4 Smoke eval vs base (~25 problems)
 
@@ -209,7 +219,9 @@ Same edit frozen from the \(n=8\) sweep (L21–20, α=8, k=64; §5.3.2 later sho
 | Math-verify (graded subset) | 0.00 (10 graded) | 0.00 (8 graded) |
 | `beats_base` (code composite) | — | **false** |
 
-Under the 1024-token CPU cap the edit **beats base** on the composite criteria (`beats_base: true`). At the 4096-token XPU budget, hit-caps remain near **1.0**, no-repeat stays **0**, boxed falls (0.40→0.32), and mean max-8-gram rises; the only favorable movement is a later mean first-repeat (347→378). That is an honest **null/negative** at the longer horizon—not a claim that the edit “fails forever,” but evidence that the CPU win does not automatically scale when generations are allowed to run four times longer. These are still not MATH-500 claims.
+*Caveat (§4.4):* the boxed rows in both smoke tables count the regex, which mostly matches an empty prompt-echo `\boxed{}`. Counting non-empty boxed answers in the saved XPU generations: base 2/25 (both correct), edited 1/25 (correct)—too few to compare. The composite `beats_base` flags include these echo terms.
+
+Under the 1024-token CPU cap the edit **beats base** on the composite criteria (`beats_base: true`). At the 4096-token XPU budget, hit-caps remain near **1.0**, no-repeat stays **0**, the (echo-dominated) boxed count falls (0.40→0.32), and mean max-8-gram rises; the only favorable movement is a later mean first-repeat (347→378). That is an honest **null/negative** at the longer horizon—not a claim that the edit “fails forever,” but evidence that the CPU win does not automatically scale when generations are allowed to run four times longer. These are still not MATH-500 claims.
 
 ### 5.5 Deletion Tuning (our mask)
 
@@ -238,9 +250,9 @@ Released Jacklu0831 masks were **not** used to choose the train.
 
 **Not Astra’s layers—and not a claim of superiority.** We did not import Astra or CLC tensors. Layer 19 appears in our gap ranking; at \(n=24\) {18,19} edges out {21,20} on score but neither is distinguishable from base. We make no MATH-500 comparison in this draft.
 
-**Direction quality.** With almost no clean finishes under CPU caps, we used early vs late windows instead of pre-`</think>` states. That proxy can mix “still reasoning” with “about to close,” and may explain why edits delay or thin loops more than they create boxed answers.
+**Direction quality.** With almost no clean finishes under CPU caps, we used early vs late windows instead of pre-`</think>` states. That proxy can mix “still reasoning” with “about to close,” and may explain why edits delay or thin loops more than they lead to finished answers—and under our caps almost no generation produces a real answer at all (§4.4).
 
-**Smoke protocol / hardware.** Discovery and the first smoke used CPU caps of 512–1024. We later re-ran the frozen edit on Intel Arc 140V (**XPU**, not CUDA) at max-new 4096. Hit-caps stay near 1.0 even with the longer budget; the metric that still moves usefully on XPU is mainly first-repeat index, while boxed and 8-gram severity do **not** improve. The earlier “CPU-only” limitation is outdated for smoke hardware, but NVIDIA CUDA remains unavailable on this host.
+**Smoke protocol / hardware.** Discovery and the first smoke used CPU caps of 512–1024. We later re-ran the frozen edit on Intel Arc 140V (**XPU**, not CUDA) at max-new 4096. Hit-caps stay near 1.0 even with the longer budget; the metric that still moves usefully on XPU is mainly first-repeat index, while 8-gram severity does **not** improve (boxed counts are prompt echo and carry no signal, §4.4). The earlier “CPU-only” limitation is outdated for smoke hardware, but NVIDIA CUDA remains unavailable on this host.
 
 **Deletion Tuning.** Without GPU verl, we could not match paper GRPO. Our delivered mask is a sparse Wanda-style delete on `gate_proj` calibrated on our GSM8K forwards (0.021% of model weights). On a 16-problem probe the masked model did **not** beat base reward—honest negative/null under this protocol. The artifact still demonstrates end-to-end “our mask” export in the upstream bitmap format.
 
@@ -264,6 +276,7 @@ We derived a thinking-loop weight edit and a deletion mask from our own rollouts
 - Layer sweep (\(n=8\)): `loop_edit/results/layer_sweep_report.json`
 - Layer sweep (\(n=24\), authoritative): `loop_edit/results/sweep24/layer_sweep_report.json`, prompts `loop_edit/results/split_sweep24.jsonl`, per-config generations and summaries alongside
 - Paired bootstrap: `loop_edit/bootstrap_sweep.py`, `loop_edit/results/sweep24/bootstrap_report.json`
+- Correct-boxed grading: `loop_edit/boxed_correct.py`, `loop_edit/results/sweep24/boxed_correct_report.json`
 - Frozen spec (from the \(n=8\) sweep): `loop_edit/results/frozen_edit.json`. The `sweep24/frozen_edit.json` holds the \(n=24\) script's top config ({18,19}), which does *not* beat base
 - Smoke (CPU): `loop_edit/results/smoke_report.json` / `smoke_report_cpu.json`
 - Smoke (XPU / Arc, max-new 4096): `loop_edit/results/smoke_report_gpu.json`
