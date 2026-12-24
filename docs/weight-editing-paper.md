@@ -11,7 +11,7 @@
 
 Small reasoning models often fail by repeating text until they hit a token limit. Prior work showed that an agent-written rank-one edit of MLP `down_proj` weights (Astra) and a closed-form rule in the same family (CLC-sel) can reduce thinking-mode loops on Qwen3.5-0.8B. Separately, Deletion Tuning shows that learning which gate-projection weights to zero can match much heavier post-training. We re-derive both classes of intervention from **our own** generations and a **short** mask train—without copying published edited tensors into the discovery loop.
 
-On a CPU protocol (thinking on, max 512–1024 new tokens, no early-stop during selection/eval), a difference-of-means direction from early vs late windows of our generations localizes strongest residual change at late layers. An initial 8-problem sweep appeared to favor layers 21 and 20 (α = 8, k = 64 columns per layer), which we froze. **That result does not replicate.** Re-running the same sweep at n = 24 (the original 8 problems plus 16 fresh, disjoint ones; same candidate sets, directions and seeds) shows no edit beating the unedited base: the 21/20 edit scores −0.899 vs −0.806 for base, and on the 16 fresh problems alone it is worse than base (−0.848 vs −0.560). The only effect that held up is negative: editing the gap-top layers 23/22 (alone or with 21/20) at the same α/k *worsens* tight 8-gram loops by more than an order of magnitude—evidence that localization ≠ edit selection, and that selecting on 8 problems is unreliable. Consistent with this, re-smoking the frozen edit on an **Intel Arc 140V XPU** host at max-new 4096 shows hit-caps near 1.0 and no composite win over base. Overall, we report a **negative result** for our loop edit on this model and protocol. A reduced-steps Deletion Tuning run on Qwen2.5-0.5B produces our own compressed `gate_proj` mask in the upstream packbits+zstd format; we report deleted fraction, train cost, and base vs masked behavior under the same honesty constraints. Full MATH-500 and paper-parity GRPO are out of scope.
+On a CPU protocol (thinking on, max 512–1024 new tokens, no early-stop during selection/eval), a difference-of-means direction from early vs late windows of our generations localizes strongest residual change at late layers. An initial 8-problem sweep appeared to favor layers 21 and 20 (α = 8, k = 64 columns per layer), which we froze. **That result does not replicate.** Re-running the same sweep at n = 24 (the original 8 problems plus 16 fresh, disjoint ones; same candidate sets, directions and seeds) shows no edit beating the unedited base: the 21/20 edit scores −0.899 vs −0.806 for base (paired-bootstrap 95% CI on the difference [−0.55, +0.36]), and on the 16 fresh problems alone it is worse than base (−0.848 vs −0.560). The data show no benefit but are too noisy to exclude a small one. The only effect that held up is negative: editing the gap-top layers 23/22 (alone or with 21/20) at the same α/k *worsens* tight 8-gram loops by more than an order of magnitude—evidence that localization ≠ edit selection, and that selecting on 8 problems is unreliable. Consistent with this, re-smoking the frozen edit on an **Intel Arc 140V XPU** host at max-new 4096 shows hit-caps near 1.0 and no composite win over base. Overall, we report a **negative result** for our loop edit on this model and protocol. A reduced-steps Deletion Tuning run on Qwen2.5-0.5B produces our own compressed `gate_proj` mask in the upstream packbits+zstd format; we report deleted fraction, train cost, and base vs masked behavior under the same honesty constraints. Full MATH-500 and paper-parity GRPO are out of scope.
 
 ---
 
@@ -165,6 +165,17 @@ Splitting the 24 prompts shows where the \(n=8\) result came from. The 8 origina
 
 On fresh problems the frozen {21,20} edit is *worse* than base on score, early-repeat rate, no-repeat rate, boxed rate and 8-gram severity. The apparent n=8 improvement was selection on a tiny, noisy set (a winner's-curse effect over ~7 candidates), not a robust effect. The one result that replicates across both sweeps and both subsets is that editing layers 23/22 is harmful.
 
+**Paired bootstrap (what the \(n=24\) data can and cannot rule out).** Resampling the 24 prompts with replacement (10,000 draws, edit and base paired on the same prompts, composite score recomputed each draw; `loop_edit/bootstrap_sweep.py`, `sweep24/bootstrap_report.json`), differences from base are:
+
+| Config (α=8, k=64) | Δ score [95% CI] | Δ early_repeat [95% CI] | Δ boxed [95% CI] | Δ mean_max_8gram [95% CI] |
+| --- | --- | --- | --- | --- |
+| L21–20 | −0.09 [−0.55, +0.36] | 0.00 [−0.21, +0.21] | −0.04 [−0.17, +0.08] | +0.3 [−0.3, +0.9] |
+| L18–19 | −0.09 [−0.44, +0.27] | +0.08 [−0.08, +0.25] | +0.04 [0.00, +0.13] | 0.0 [−0.3, +0.3] |
+| L23–22 | **−5.65 [−8.37, −3.31]** | **+0.25 [+0.08, +0.42]** | −0.08 [−0.25, +0.08] | **+97 [+51, +150]** |
+| L23–22–21–20 | **−6.43 [−9.47, −3.69]** | **+0.25 [+0.08, +0.42]** | −0.08 [−0.29, +0.13] | **+112 [+60, +168]** |
+
+Only the 23/22-containing edits are distinguishable from base. For L21–20 and L18–19 every interval comfortably spans zero, so we find **no evidence of a benefit but cannot exclude a modest one**: the L21–20 score interval (up to +0.36) still contains the +0.27 gap that the \(n=8\) sweep first showed. The conclusion is therefore "the originally observed improvement is not confirmed" rather than "the edit has no effect". Intervals are wide because each prompt contributes one sampled generation and rate metrics move in steps of 1/24 (~4 points).
+
 ### 5.4 Smoke eval vs base (~25 problems)
 
 Same edit frozen from the \(n=8\) sweep (L21–20, α=8, k=64; §5.3.2 later showed it does not beat base) and the same 25 held-out GSM8K prompts / seed; `stop_on_repeat=False`. Two hardware budgets:
@@ -252,6 +263,7 @@ We derived a thinking-loop weight edit and a deletion mask from our own rollouts
 - Localization: `loop_edit/results/localization.json`
 - Layer sweep (\(n=8\)): `loop_edit/results/layer_sweep_report.json`
 - Layer sweep (\(n=24\), authoritative): `loop_edit/results/sweep24/layer_sweep_report.json`, prompts `loop_edit/results/split_sweep24.jsonl`, per-config generations and summaries alongside
+- Paired bootstrap: `loop_edit/bootstrap_sweep.py`, `loop_edit/results/sweep24/bootstrap_report.json`
 - Frozen spec (from the \(n=8\) sweep): `loop_edit/results/frozen_edit.json`. The `sweep24/frozen_edit.json` holds the \(n=24\) script's top config ({18,19}), which does *not* beat base
 - Smoke (CPU): `loop_edit/results/smoke_report.json` / `smoke_report_cpu.json`
 - Smoke (XPU / Arc, max-new 4096): `loop_edit/results/smoke_report_gpu.json`
