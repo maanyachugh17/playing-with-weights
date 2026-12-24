@@ -39,6 +39,28 @@ def score(summary: dict) -> float:
     )
 
 
+def run_eval(model, tok, problems, out, tag, args, device):
+    """Generate + summarize one config; cache the summary so a restart skips it."""
+    sp = OUT / f"sweep_layers_{tag}.summary.json"
+    if sp.exists():
+        print(f"[cached] {tag}", flush=True)
+        return json.loads(sp.read_text())
+    if out.exists():
+        out.unlink()
+    rows = generate_dataset(
+        model, tok, problems, out,
+        max_new_tokens=args.max_new, seed=args.seed, device=device,
+        early_repeat_threshold=3, stop_on_repeat=False,
+    )
+    summary = summarize_rows(rows)
+    sp.write_text(json.dumps(summary, default=float), encoding="utf-8")
+    return summary
+
+
+def write_partial(results):
+    (OUT / "layer_sweep_report.partial.json").write_text(json.dumps(results, indent=2, default=float), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3.5-0.8B")
@@ -93,15 +115,8 @@ def main():
 
     # Base baseline (no edit), no early-stop
     base_path = OUT / "sweep_layers_base.jsonl"
-    if base_path.exists():
-        base_path.unlink()
     print("=== BASE (no early-stop) ===", flush=True)
-    base_rows = generate_dataset(
-        model, tok, sweep_problems, base_path,
-        max_new_tokens=args.max_new, seed=args.seed, device=device,
-        early_repeat_threshold=3, stop_on_repeat=False,
-    )
-    base_sum = summarize_rows(base_rows)
+    base_sum = run_eval(model, tok, sweep_problems, base_path, "base", args, device)
     print("base", base_sum, "score", score(base_sum), flush=True)
 
     results = [{"tag": "base", "layers": [], "alpha": None, "k": None, "summary": base_sum, "score": score(base_sum)}]
@@ -121,14 +136,7 @@ def main():
         print(f"=== EDIT {tag} ===", flush=True)
         backups = apply_edit_to_model(model, edits)
         out = OUT / f"sweep_layers_{tag}.jsonl"
-        if out.exists():
-            out.unlink()
-        rows = generate_dataset(
-            model, tok, sweep_problems, out,
-            max_new_tokens=args.max_new, seed=args.seed, device=device,
-            early_repeat_threshold=3, stop_on_repeat=False,
-        )
-        summary = summarize_rows(rows)
+        summary = run_eval(model, tok, sweep_problems, out, tag, args, device)
         sc = score(summary)
         entry = {
             "tag": tag,
@@ -143,6 +151,7 @@ def main():
             ],
         }
         results.append({k: entry[k] for k in entry if k != "edits"})
+        write_partial(results)
         print(f"{tag}: score={sc:.3f} {summary}", flush=True)
         restore_model(model, backups)
         if best is None or sc > best["score"]:
@@ -164,14 +173,7 @@ def main():
             print(f"=== REFINE {tag} ===", flush=True)
             backups = apply_edit_to_model(model, edits)
             out = OUT / f"sweep_layers_{tag}.jsonl"
-            if out.exists():
-                out.unlink()
-            rows = generate_dataset(
-                model, tok, sweep_problems, out,
-                max_new_tokens=args.max_new, seed=args.seed, device=device,
-                early_repeat_threshold=3, stop_on_repeat=False,
-            )
-            summary = summarize_rows(rows)
+            summary = run_eval(model, tok, sweep_problems, out, tag, args, device)
             sc = score(summary)
             entry = {
                 "tag": tag,
@@ -186,6 +188,7 @@ def main():
                 ],
             }
             results.append({k: entry[k] for k in entry if k != "edits"})
+            write_partial(results)
             print(f"{tag}: score={sc:.3f} {summary}", flush=True)
             restore_model(model, backups)
             if sc > best["score"]:
