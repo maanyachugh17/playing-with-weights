@@ -104,3 +104,13 @@ a8.0_k64_L21-20: score=-0.899 {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate'
 [18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=191 m8=3 boxed=False
 [19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=466 m8=3 boxed=False
 [20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=271 m8=3 boxed=True
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=154 m8=5 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=468 m8=3 boxed=True
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+a8.0_k64_L18-19: score=-0.891 {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate': 0.8333333333333334, 'boxed_rate': 0.20833333333333334, 'finished_clean_rate': 0.0, 'mean_tokens': 512.0, 'mean_max_8gram': 3.2916666666666665, 'mean_first_repeat_at': 314.0, 'no_repeat_rate': 0.16666666666666666, 'math_verify_rate': 0.0, 'n_graded': 2}
+=== EDIT a8.0_k64_L23-22-21-20 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=181 m8=53 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=249 m8=156 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=256 m8=259 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=86 m8=429 boxed=False
