@@ -38,3 +38,14 @@ base {'n': 24, 'hit_cap_rate': 1.0, 'early_repeat_rate': 0.75, 'boxed_rate': 0.1
 [4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=86 m8=429 boxed=False
 [5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=207 m8=12 boxed=False
 [6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=261 m8=9 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=299 m8=38 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=175 m8=24 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=223 m8=15 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=267 m8=18 boxed=True
+[11/24] gsm8k-477 tokens=228 hit_cap=False early=True first_rep=59 m8=169 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=172 m8=4 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=80 m8=89 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=216 m8=16 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=132 m8=31 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=179 m8=23 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=82 m8=68 boxed=False
