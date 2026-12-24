@@ -1,0 +1,43 @@
+[
+  {
+    "tag": "base",
+    "layers": [],
+    "alpha": null,
+    "k": null,
+    "summary": {
+      "n": 24,
+      "hit_cap_rate": 1.0,
+      "early_repeat_rate": 0.75,
+      "boxed_rate": 0.16666666666666666,
+      "finished_clean_rate": 0.0,
+      "mean_tokens": 512.0,
+      "mean_max_8gram": 3.2916666666666665,
+      "mean_first_repeat_at": 304.44444444444446,
+      "no_repeat_rate": 0.25,
+      "math_verify_rate": 0.0,
+      "n_graded": 1
+    },
+    "score": -0.8056944444444443
+  },
+  {
+    "tag": "a8.0_k64_L23-22",
+    "layers": [
+      23,
+      22
+    ],
+    "alpha": 8.0,
+    "k": 64,
+    "summary": {
+      "n": 24,
+      "hit_cap_rate": 0.9166666666666666,
+      "early_repeat_rate": 1.0,
+      "boxed_rate": 0.08333333333333333,
+      "finished_clean_rate": 0.0,
+      "mean_tokens": 497.125,
+      "mean_max_8gram": 100.45833333333333,
+      "mean_first_repeat_at": 179.375,
+      "no_repeat_rate": 0.0
+    },
+    "score": -6.4558333333333335
+  }
+]
