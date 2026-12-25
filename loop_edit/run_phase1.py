@@ -175,6 +175,10 @@ def run(args: argparse.Namespace) -> dict:
         **{f"s_layer_{L}": s_by_layer[L] for L in s_by_layer},
     )
 
+    if args.stop_after_directions:
+        print("Stopping after directions (--stop-after-directions).", flush=True)
+        return {"stopped_after": "directions", "layers": edit_layer_candidates}
+
     # --- 5. Sweep ---
     print("=== Sweep α / k / layer-sets ===", flush=True)
     alphas = [float(x) for x in args.alphas.split(",")]
@@ -340,6 +344,7 @@ def main():
     p.add_argument("--device", default="auto")
     p.add_argument("--out-dir", default=None, help="subdir of loop_edit/results/ for outputs")
     p.add_argument("--splits-from", default=None, help="subdir of loop_edit/results/ whose split_*.jsonl to reuse")
+    p.add_argument("--stop-after-directions", action="store_true")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--n-diagnose", type=int, default=20)
     p.add_argument("--n-sweep", type=int, default=8)
