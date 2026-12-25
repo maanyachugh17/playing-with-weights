@@ -21,6 +21,8 @@ from .bootstrap_sweep import metrics
 from .evaluate import summarize_rows
 
 HERE = Path(__file__).resolve().parent
+# Bonferroni over 3 configs x 6 metrics = 18 comparisons
+ALPHA_B = 0.05 / 18
 S24 = HERE / "results" / "sweep24"
 CONFIGS = {"base": ("sweep_layers_base", "base"), "L21-20": ("sweep_layers_a8.0_k64_L21-20", "L21-20"),
            "L18-19": ("sweep_layers_a8.0_k64_L18-19", "L18-19"), "L23-22": ("sweep_layers_a8.0_k64_L23-22", "L23-22")}
@@ -78,11 +80,12 @@ def main():
     print("\npooled paired cluster-bootstrap, edit minus base:")
     for c, dd in diffs.items():
         pt = {k: metrics(rows_for(c, ids))[k] - metrics(rows_for("base", ids))[k] for k in keys}
-        report["vs_base"][c] = {k: {"diff": pt[k], "ci95": [float(np.percentile(dd[k], 2.5)), float(np.percentile(dd[k], 97.5))]} for k in keys}
+        report["vs_base"][c] = {k: {"diff": pt[k], "ci95": [float(np.percentile(dd[k], 2.5)), float(np.percentile(dd[k], 97.5))], "ci_bonf": [float(np.percentile(dd[k], 100*ALPHA_B/2)), float(np.percentile(dd[k], 100*(1-ALPHA_B/2)))]} for k in keys}
         print(c)
         for k in keys:
             lo, hi = report["vs_base"][c][k]["ci95"]
-            print(f"  {k:15} {pt[k]:+9.3f}  95% CI [{lo:+9.3f}, {hi:+9.3f}]")
+            bl, bh = report["vs_base"][c][k]["ci_bonf"]
+            print(f"  {k:15} {pt[k]:+9.3f}  95% CI [{lo:+9.3f}, {hi:+9.3f}]   Bonferroni(18) CI [{bl:+9.3f}, {bh:+9.3f}]")
     (S24 / "pooled_bootstrap_report.json").write_text(json.dumps(report, indent=2))
 
 
