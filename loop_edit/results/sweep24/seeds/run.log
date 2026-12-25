@@ -301,3 +301,6 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [19/24] gsm8k-1130 tokens=371 hit_cap=False early=True first_rep=164 m8=207 boxed=False
 [20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=316 m8=68 boxed=False
 [21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=133 m8=26 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=180 m8=8 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=209 m8=66 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=442 m8=6 boxed=False
