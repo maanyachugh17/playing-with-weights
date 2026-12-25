@@ -257,3 +257,4 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 === seed3100_L18-19 ===
 [1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=117 m8=18 boxed=False
 [2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=472 m8=3 boxed=False
