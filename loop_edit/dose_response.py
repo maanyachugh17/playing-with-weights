@@ -44,6 +44,13 @@ DEFAULT_CONFIGS = (
 )
 
 
+# Confirmatory design (docs/dose-response-confirmatory-prereg.md): u vs a fresh random direction
+# per replicate, at alpha 4 and 8, on layers 23/22.
+POWERED_CONFIGS = (
+    [("u", [23, 22], a) for a in (4.0, 8.0)] + [("rand", [23, 22], a) for a in (4.0, 8.0)]
+)
+
+
 def tag_of(arm, layers, alpha):
     return f"{arm}_L{'-'.join(map(str, layers))}_a{alpha:g}"
 
@@ -82,7 +89,12 @@ def main():
     ap.add_argument("--n-prompts", type=int, default=12)
     ap.add_argument("--sweep-file", default="split_sweep24.jsonl")
     ap.add_argument("--directions", default=str(RESULTS / "sweep24" / "directions.npz"))
+    ap.add_argument("--out-name", default="dose_response", help="subdir of results/")
+    ap.add_argument("--configs", choices=("pilot", "powered"), default="pilot")
     args = ap.parse_args()
+    global OUT
+    OUT = RESULTS / args.out_name
+    configs = POWERED_CONFIGS if args.configs == "powered" else DEFAULT_CONFIGS
 
     device = resolve_device(args.device)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -106,13 +118,13 @@ def main():
             restore_model(model, backups)
 
     run("base", lambda: None)
-    for arm, layers, alpha in DEFAULT_CONFIGS:
+    for arm, layers, alpha in configs:
         run(tag_of(arm, layers, alpha),
             lambda a=arm, l=layers, al=alpha: apply_arm(model, a, l, al, u_all, args.k, args.rand_seed))
     (OUT / "protocol.json").write_text(json.dumps({
         "model": args.model, "device": device, "max_new": args.max_new, "k": args.k, "seed": args.seed,
         "rand_seed": args.rand_seed, "n_prompts": len(problems), "sweep_file": args.sweep_file,
-        "directions": args.directions, "configs": [tag_of(*c) for c in DEFAULT_CONFIGS],
+        "directions": args.directions, "configs": [tag_of(*c) for c in configs],
         "torch": torch.__version__,
     }, indent=2))
     print("done", flush=True)
