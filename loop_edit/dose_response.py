@@ -51,6 +51,12 @@ POWERED_CONFIGS = (
 )
 
 
+def replication_configs(g, n, m):
+    """Qwen3-0.6B replication (docs/qwen3-0.6b-replication-prereg.md, Addendum 1)."""
+    return ([("u", g, 4.0), ("u", g, 8.0), ("u", n, 8.0), ("u", m, 8.0)]
+            + [("rand", g, 4.0), ("rand", g, 8.0)])
+
+
 def tag_of(arm, layers, alpha):
     return f"{arm}_L{'-'.join(map(str, layers))}_a{alpha:g}"
 
@@ -90,11 +96,16 @@ def main():
     ap.add_argument("--sweep-file", default="split_sweep24.jsonl")
     ap.add_argument("--directions", default=str(RESULTS / "sweep24" / "directions.npz"))
     ap.add_argument("--out-name", default="dose_response", help="subdir of results/")
-    ap.add_argument("--configs", choices=("pilot", "powered"), default="pilot")
+    ap.add_argument("--layers-g", default="27,25")
+    ap.add_argument("--layers-n", default="24,22")
+    ap.add_argument("--layers-m", default="13,14")
+    ap.add_argument("--configs", choices=("pilot", "powered", "replication"), default="pilot")
     args = ap.parse_args()
     global OUT
     OUT = RESULTS / args.out_name
-    configs = POWERED_CONFIGS if args.configs == "powered" else DEFAULT_CONFIGS
+    ints = lambda x: [int(v) for v in x.split(",")]
+    configs = {"powered": POWERED_CONFIGS, "pilot": DEFAULT_CONFIGS,
+               "replication": replication_configs(ints(args.layers_g), ints(args.layers_n), ints(args.layers_m))}[args.configs]
 
     device = resolve_device(args.device)
     OUT.mkdir(parents=True, exist_ok=True)

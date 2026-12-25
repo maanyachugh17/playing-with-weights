@@ -56,3 +56,19 @@ draws; 512-token cap; repetition metric only; no claim about long-budget accurac
 edit. Qwen3-0.6B may not loop enough to test (gate above).
 
 **Deviations.** Any change to the above after generation starts is listed in the write-up with the reason.
+
+---
+## Addendum 1 (committed after diagnose, BEFORE any edited generation)
+
+Gate passed on the unedited model (`loop_edit/results/qwen3_0p6b/gate_report.json`: early-repeat 0.625,
+hit-cap 1.00, 37.5% of prompts with max 8-gram ≥ 4, mean log1p max-8-gram 1.39). Diagnose on the 20
+shared diagnose prompts (640 tokens, early stop during diagnose as in the 0.8B protocol; hit-cap 0.45,
+early-repeat 0.65, 8 contrast generations) gave the combined localization ranking
+27, 25, 24, 22, 26, 23, 21, 19 (`localization.json`; 28 layers, indices 0–27). Applying the fixed rule:
+
+- `G` (top-2 combined) = {27, 25};  `N` (next-2) = {24, 22};  `M` (middle of the 28-layer stack) = {13, 14}.
+
+`G` is not an adjacent pair (unlike 23/22 in the 0.8B work); this is what the rule yields and we do not
+adjust it. All arms are run for all three replicates (7 arms × 24 prompts × 3 seeds = 504 generations):
+base; `u` at G α=4, G α=8, N α=8, M α=8; random at G α=4, G α=8. P3's selection uses replicate seed 100 only,
+as specified above.
