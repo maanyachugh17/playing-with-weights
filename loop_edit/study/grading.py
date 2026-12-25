@@ -1,9 +1,8 @@
-"""Robust GSM8K-style answer grading.
+"""GSM8K-style answer grading over *all* problems (unboxed or empty box = wrong).
 
-The legacy path (`evaluate.try_math_verify`) calls math_verify.parse on a bare
-gold string like "5250"; when math_verify is installed that can return an empty
-parse and grade every answer wrong. Here we compare numerically first and use
-math_verify only as a fallback with `$...$`-wrapped inputs.
+Differs from `evaluate.summarize_rows`, whose math_verify_rate is conditional on a
+\\boxed{} being present, which includes empty boxes the model copies from the prompt
+instruction. Compares numerically first; math_verify only as a fallback.
 """
 
 from __future__ import annotations

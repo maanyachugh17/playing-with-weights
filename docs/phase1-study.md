@@ -27,10 +27,15 @@ smoke, Qwen3.5-0.8B, max-new 4096, n=25, frozen L21+L20 edit; no new compute):
    traces that never loop *also* become more repetitive (repeat fraction 0.10 at
    token 256 → 0.54 at 3584). Part of "late − early" is "deep into a long trace",
    not "in a loop".
-4. **Correctness grading was probably broken.** `math_verify.parse("5250")` on a bare
-   gold string can return an empty parse, so the Arc run reported
-   `math_verify_rate = 0.0` even where the model boxed the right number. The new
-   numeric grader finds base 2/25 correct, edited 1/25.
+4. **`boxed_rate` mostly counts the model quoting the prompt.** 8 of the 10 "boxed"
+   base outputs are an empty `\boxed{}`, the model echoing the instruction "put your
+   final answer within \boxed{}" while thinking. The old sweep score gave
+   `boxed_rate` weight 1.5, so it partly rewarded instruction-echoes. The legacy
+   `math_verify_rate` is also conditional on having a box (2/10 = 0.20). Accuracy over
+   all problems is base 2/25 vs edited 1/25. (The Arc report's `math_verify_rate = 0.0`
+   does not reproduce here, where the same rows grade 0.20 with math-verify
+   installed. The cause is unknown and may be environment-specific. The new grader
+   agrees with the legacy one on every row.)
 
 ## Mapping the six next steps to code
 
