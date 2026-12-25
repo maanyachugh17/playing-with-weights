@@ -131,3 +131,6 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=231 m8=3 boxed=False
 === seed2100_L21-20 ===
 [1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=417 m8=4 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=151 m8=4 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=270 m8=3 boxed=False
