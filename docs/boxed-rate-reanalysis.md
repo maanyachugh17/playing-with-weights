@@ -59,4 +59,4 @@ If the true boxed-rate gap equalled the observed 0.40 → 0.32 (Cohen's h = 0.16
 - n=25, single seed, one edit; this is a re-scoring of existing data, not new evidence about the edit.
 - The grader discrepancy (§3) is an observation about committed files; the cause is unverified.
 - Power figures assume the observed effect is the true effect.
-- A separate session was running new seed sweeps on this repo (branch `claude/trusting-bardeen-zkhboo`) when this was done; none of its outputs were used here.
+- A separate session's n=24 / 4-seed sweep (branch `claude/trusting-bardeen-zkhboo`) independently found the same empty-`\boxed{}` problem and changed `has_boxed` in `metrics.py` (v2: non-empty box after `</think>`). This note and `reanalyze_boxed.py` analyse the committed **legacy (v1)** rows and were not recomputed under v2; its multi-seed results were not used here.

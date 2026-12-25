@@ -1,0 +1,96 @@
+{
+  "ungraded": [],
+  "vs_base": {
+    "base": {
+      "boxed": 4,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a12.0_k64_L18-19": {
+      "boxed": 3,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a6.0_k64_L18-19": {
+      "boxed": 6,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a8.0_k64_L18-19": {
+      "boxed": 5,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a8.0_k64_L21-20": {
+      "boxed": 3,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a8.0_k64_L23-22": {
+      "boxed": 2,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    },
+    "a8.0_k64_L23-22-21-20": {
+      "boxed": 2,
+      "correct_any": 0,
+      "correct_last": 0,
+      "n": 24,
+      "diff_correct_any": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "prompts_gained": 0,
+      "prompts_lost": 0
+    }
+  }
+}

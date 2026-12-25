@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:23,  3.82it/s]Loading weights:  74%|███████▍  | 238/320 [00:00<00:00, 832.99it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 678.58it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[1/20] gsm8k-110 tokens=469 hit_cap=False early=True first_rep=469 m8=3 boxed=False
+[2/20] gsm8k-195 tokens=295 hit_cap=False early=True first_rep=295 m8=3 boxed=False
+[3/20] gsm8k-102 tokens=594 hit_cap=False early=True first_rep=447 m8=3 boxed=True
+[4/20] gsm8k-78 tokens=166 hit_cap=False early=True first_rep=166 m8=3 boxed=False
+[5/20] gsm8k-268 tokens=261 hit_cap=False early=True first_rep=261 m8=3 boxed=False
+[6/20] gsm8k-13 tokens=212 hit_cap=False early=True first_rep=212 m8=3 boxed=False
+[7/20] gsm8k-172 tokens=548 hit_cap=False early=True first_rep=548 m8=3 boxed=False
+[8/20] gsm8k-57 tokens=501 hit_cap=False early=True first_rep=501 m8=3 boxed=True
+[9/20] gsm8k-3 tokens=242 hit_cap=False early=True first_rep=242 m8=3 boxed=False
+[10/20] gsm8k-142 tokens=174 hit_cap=False early=True first_rep=174 m8=3 boxed=False
+[11/20] math-132-c628482899ae tokens=640 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[12/20] math-165-0d2d0a805c42 tokens=234 hit_cap=False early=True first_rep=234 m8=3 boxed=True
+[13/20] math-102-143f6d8a0d4a tokens=221 hit_cap=False early=True first_rep=221 m8=3 boxed=False
+[14/20] math-32-31de7675719a tokens=156 hit_cap=False early=True first_rep=156 m8=3 boxed=False
+[15/20] math-29-1f79334837be tokens=269 hit_cap=False early=True first_rep=269 m8=3 boxed=True
+[16/20] math-81-c78be5180245 tokens=233 hit_cap=False early=True first_rep=233 m8=3 boxed=False
+[17/20] math-114-333b42f00d98 tokens=640 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[18/20] math-13-3d097e00fd59 tokens=211 hit_cap=False early=True first_rep=211 m8=3 boxed=False
+[19/20] math-3-564a09d773be tokens=301 hit_cap=False early=True first_rep=301 m8=3 boxed=True
+[20/20] math-33-047796360188 tokens=241 hit_cap=False early=True first_rep=241 m8=3 boxed=False
+contrast rows: 8
+regenerated top layers: [23, 22, 21, 20, 18, 19, 17, 16]
+committed   top layers: [23, 22, 21, 20, 18, 19, 17, 16]
+layer 21: cos(regen u, frozen u) = 1.0000
+layer 20: cos(regen u, frozen u) = 1.0000
