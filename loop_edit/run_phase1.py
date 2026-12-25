@@ -81,8 +81,6 @@ def run(args: argparse.Namespace) -> dict:
     print("=== Diagnose on practice prompts ===", flush=True)
     diag_path = RESULTS / "diagnose_generations.jsonl"
     if args.reuse_diagnose and diag_path.exists():
-        from .data import load_jsonl
-
         diag_rows = load_jsonl(diag_path)
         print(f"Reusing {len(diag_rows)} diagnose generations", flush=True)
     else:
