@@ -39,7 +39,20 @@ Pipeline: diagnose practice prompts → contrast residual means → localize wri
 
 Artifacts: `loop_edit/results/` (`frozen_edit.json`, `phase1_report.json`, smoke jsonl).
 
-## Run deletion tuning (Phase 2)
+## Phase 1 methodology study (current focus)
+
+Does localization predict intervention outcome? Systematic per-layer sweep, norm-matched controls, position-matched loop detection, reasoning-preservation checks, multi-model replication. Protocol, decision rules and commands: [`docs/phase1-study.md`](docs/phase1-study.md). Code: [`loop_edit/study/`](loop_edit/study/).
+
+```bash
+python -m pytest tests
+python -m loop_edit.study.run_study --model Qwen/Qwen3.5-0.8B --nll-only     # cheap pass, all layers
+python -m loop_edit.study.run_study --model Qwen/Qwen3.5-0.8B --n-eval 32 --max-new 2048
+python -m loop_edit.study.analyze --study-dir loop_edit/results/study/Qwen__Qwen3.5-0.8B
+```
+
+Re-analysis of the existing Arc smoke (no new compute): [`loop_edit/results/study_reanalysis_smoke_gpu/report.md`](loop_edit/results/study_reanalysis_smoke_gpu/report.md).
+
+## Run deletion tuning (Phase 2, paused)
 
 Upstream pin: `deletion_tuning/deleting-weights` @ see [`deletion_tuning/PINNED_COMMIT.txt`](deletion_tuning/PINNED_COMMIT.txt)  
 ([agentic-learning-ai-lab/deleting-weights](https://github.com/agentic-learning-ai-lab/deleting-weights)).
@@ -65,6 +78,7 @@ python deletion_tuning/apply_our_mask.py \
 
 ## Docs
 
+- [`docs/phase1-study.md`](docs/phase1-study.md) — current study: localization vs intervention
 - [`docs/weight-editing-paper.md`](docs/weight-editing-paper.md) — main draft (Abstract → Conclusion)
 - [`docs/loop-edit-appendix.md`](docs/loop-edit-appendix.md) — loop-edit metrics pointer
 - [`docs/deletion-tuning-appendix.md`](docs/deletion-tuning-appendix.md) — deletion-tuning metrics pointer

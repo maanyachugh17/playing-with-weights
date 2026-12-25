@@ -17,3 +17,8 @@ loop_edit/results/smoke_*.jsonl
 !loop_edit/results/smoke_report_cpu.json
 !loop_edit/results/SMOKE_GPU_PROGRESS.md
 loop_edit/results/directions.npz
+
+# Phase-1 study: keep reports, splits, localization; raw generations are large
+loop_edit/results/study/**/*.jsonl
+!loop_edit/results/study/**/splits/*.jsonl
+.pytest_cache/
