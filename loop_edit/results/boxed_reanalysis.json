@@ -1,0 +1,268 @@
+{
+  "n": 25,
+  "source": "XPU smoke, max-new 4096, L21-20 a=8 k=64",
+  "inputs": [
+    "smoke_base_gpu.jsonl",
+    "smoke_edited_gpu.jsonl"
+  ],
+  "boxed_anywhere": {
+    "base": {
+      "k": 10,
+      "rate": 0.4,
+      "wilson95": [
+        0.23403057664190918,
+        0.5926087221487266
+      ]
+    },
+    "edited": {
+      "k": 8,
+      "rate": 0.32,
+      "wilson95": [
+        0.17204987516891143,
+        0.5159008626542329
+      ]
+    },
+    "contingency": {
+      "both": 8,
+      "base_only": 2,
+      "edit_only": 0,
+      "neither": 15
+    },
+    "mcnemar_exact_p": 0.5,
+    "paired_bootstrap_edit_minus_base": {
+      "delta": -0.08,
+      "ci_low": -0.2,
+      "ci_high": 0.0,
+      "excludes_zero": false
+    },
+    "sign_flip_p": 0.5052247387630618
+  },
+  "metric_validity": {
+    "base": {
+      "boxed_anywhere": 10,
+      "think_closed": 1,
+      "boxed_after_think": 1,
+      "boxed_in_reasoning_only": 9,
+      "finished_clean": 0,
+      "last_boxed_matches_gold": 2,
+      "n_with_gold": 25
+    },
+    "edited": {
+      "boxed_anywhere": 8,
+      "think_closed": 1,
+      "boxed_after_think": 0,
+      "boxed_in_reasoning_only": 8,
+      "finished_clean": 0,
+      "last_boxed_matches_gold": 1,
+      "n_with_gold": 25
+    }
+  },
+  "nonempty_boxed": {
+    "base": {
+      "k": 2,
+      "rate": 0.08,
+      "wilson95": [
+        0.02221993369109193,
+        0.24966512122957818
+      ]
+    },
+    "edited": {
+      "k": 1,
+      "rate": 0.04,
+      "wilson95": [
+        0.007096050386699165,
+        0.19544472405022525
+      ]
+    },
+    "contingency": {
+      "both": 0,
+      "base_only": 2,
+      "edit_only": 1,
+      "neither": 22
+    },
+    "mcnemar_exact_p": 1.0,
+    "paired_bootstrap_edit_minus_base": {
+      "delta": -0.04,
+      "ci_low": -0.16,
+      "ci_high": 0.08,
+      "excludes_zero": false
+    }
+  },
+  "correct_last_boxed": {
+    "base": {
+      "k": 2,
+      "rate": 0.08,
+      "wilson95": [
+        0.02221993369109193,
+        0.24966512122957818
+      ]
+    },
+    "edited": {
+      "k": 1,
+      "rate": 0.04,
+      "wilson95": [
+        0.007096050386699165,
+        0.19544472405022525
+      ]
+    },
+    "contingency": {
+      "both": 0,
+      "base_only": 2,
+      "edit_only": 1,
+      "neither": 22
+    },
+    "mcnemar_exact_p": 1.0,
+    "paired_bootstrap_edit_minus_base": {
+      "delta": -0.04,
+      "ci_low": -0.16,
+      "ci_high": 0.08,
+      "excludes_zero": false
+    }
+  },
+  "completed_before_cap": {
+    "base": {
+      "k": 1,
+      "rate": 0.04,
+      "wilson95": [
+        0.007096050386699165,
+        0.19544472405022525
+      ]
+    },
+    "edited": {
+      "k": 0,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.13319649395317873
+      ]
+    },
+    "contingency": {
+      "both": 0,
+      "base_only": 1,
+      "edit_only": 0,
+      "neither": 24
+    },
+    "mcnemar_exact_p": 1.0,
+    "paired_bootstrap_edit_minus_base": {
+      "delta": -0.04,
+      "ci_low": -0.12,
+      "ci_high": 0.0,
+      "excludes_zero": false
+    }
+  },
+  "empty_boxed_only": {
+    "base": 8,
+    "edited": 7
+  },
+  "problems_correct": {
+    "base": [
+      "gsm8k-291",
+      "gsm8k-34"
+    ],
+    "edited": [
+      "gsm8k-14"
+    ]
+  },
+  "grader_consistency": {
+    "committed_math_verify_rate": {
+      "base": 0.0,
+      "edited": 0.0
+    },
+    "committed_n_graded": {
+      "base": 10,
+      "edited": 8
+    },
+    "regraded_math_verify_rate": {
+      "base": 0.2,
+      "edited": 0.125
+    },
+    "regraded_n_graded": {
+      "base": 10,
+      "edited": 8
+    },
+    "agrees": false,
+    "string_compare_fallback_matches_regrade": true,
+    "string_compare_correct": {
+      "base": 2,
+      "edited": 1
+    },
+    "math_verify_version": "0.9.0"
+  },
+  "power": {
+    "observed_delta": 0.08000000000000002,
+    "cohens_h": 0.16690997264630925,
+    "n_per_arm_unpaired_80pct": 282,
+    "n_pairs_paired_80pct_at_observed_discordance": 96,
+    "observed_discordant_share": 0.08,
+    "mde_absolute_drop_at_n25_unpaired_80pct": 0.25,
+    "note": "p1 = observed base rate. The observed difference is itself one noisy draw at n=25; these are 'if the true effect equalled this' numbers, not a verdict."
+  },
+  "other_metrics_paired": {
+    "first_repeat_at": {
+      "n_pairs": 25,
+      "base_mean": 347.28,
+      "edited_mean": 378.2,
+      "paired_bootstrap_edit_minus_base": {
+        "delta": 30.92,
+        "ci_low": -64.32,
+        "ci_high": 124.2,
+        "excludes_zero": false
+      },
+      "sign_flip_p": 0.5421228938553072
+    },
+    "max_8gram_count": {
+      "n_pairs": 25,
+      "base_mean": 35.92,
+      "edited_mean": 41.0,
+      "paired_bootstrap_edit_minus_base": {
+        "delta": 5.08,
+        "ci_low": -6.880999999999999,
+        "ci_high": 17.320999999999913,
+        "excludes_zero": false
+      },
+      "sign_flip_p": 0.43722813859307036
+    },
+    "n_tokens": {
+      "n_pairs": 25,
+      "base_mean": 3994.64,
+      "edited_mean": 4096.0,
+      "paired_bootstrap_edit_minus_base": {
+        "delta": 101.36,
+        "ci_low": 0.0,
+        "ci_high": 304.08,
+        "excludes_zero": false
+      },
+      "sign_flip_p": 1.0
+    },
+    "hit_cap": {
+      "n_pairs": 25,
+      "base_mean": 0.96,
+      "edited_mean": 1.0,
+      "paired_bootstrap_edit_minus_base": {
+        "delta": 0.04,
+        "ci_low": 0.0,
+        "ci_high": 0.12,
+        "excludes_zero": false
+      },
+      "sign_flip_p": 1.0
+    }
+  },
+  "cpu_smoke_unpaired_only": {
+    "max_new": 1024,
+    "base": {
+      "k": 5,
+      "wilson95": [
+        0.08860454100652487,
+        0.3913133553653824
+      ]
+    },
+    "edited": {
+      "k": 6,
+      "wilson95": [
+        0.11496157730326725,
+        0.43430059955238565
+      ]
+    },
+    "note": "per-example CPU generations are not committed, so no paired test is possible; the arms' Wilson intervals overlap almost entirely."
+  }
+}
