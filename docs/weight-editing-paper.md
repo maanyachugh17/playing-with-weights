@@ -1,7 +1,7 @@
 # Own Findings on Weight Editing: Thinking-Loop Closure and Deletion Tuning
 
 **Draft — Project “playing with weights”**  
-**Authors:** [author names and affiliations — to be completed before submission]  
+**Author:** [Your Name], The University of Texas at Austin  
 **Models:** `Qwen/Qwen3.5-0.8B` (loop edit), `Qwen/Qwen2.5-0.5B` (deletion tuning)  
 **Code:** `github.com/maanyachugh17/playing-with-weights`  
 **Principle:** Discover and measure *our* edits. Published checkpoints are comparison-only after freeze.
