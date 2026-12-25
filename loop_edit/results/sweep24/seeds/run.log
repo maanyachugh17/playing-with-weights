@@ -178,3 +178,17 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
 [22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=238 m8=3 boxed=False
 [23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=229 m8=3 boxed=False
+=== seed2100_L23-22 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=109 m8=56 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=135 m8=51 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=97 m8=49 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=94 m8=29 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=154 m8=122 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=158 m8=357 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=198 m8=7 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=239 m8=12 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=199 m8=142 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=247 m8=8 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=293 m8=12 boxed=False
+[12/24] math-871-b41a38370c21 tokens=28 hit_cap=False early=False first_rep=None m8=1 boxed=False
