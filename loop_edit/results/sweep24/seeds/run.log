@@ -1,0 +1,306 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:06<34:35,  6.50s/it]Loading weights:   8%|▊         | 26/320 [00:06<00:55,  5.34it/s]Loading weights:  10%|█         | 32/320 [00:07<00:46,  6.16it/s]Loading weights:  29%|██▉       | 93/320 [00:07<00:09, 25.08it/s]Loading weights:  32%|███▏      | 102/320 [00:08<00:08, 24.76it/s]Loading weights:  34%|███▍      | 109/320 [00:08<00:09, 21.62it/s]Loading weights:  36%|███▌      | 114/320 [00:08<00:10, 20.50it/s]Loading weights:  37%|███▋      | 118/320 [00:09<00:09, 20.54it/s]Loading weights:  38%|███▊      | 122/320 [00:09<00:11, 17.22it/s]Loading weights:  39%|███▉      | 125/320 [00:09<00:11, 17.72it/s]Loading weights:  40%|████      | 128/320 [00:09<00:11, 16.60it/s]Loading weights:  42%|████▏     | 133/320 [00:10<00:10, 17.32it/s]Loading weights:  44%|████▍     | 142/320 [00:10<00:10, 17.27it/s]Loading weights:  46%|████▌     | 146/320 [00:11<00:12, 14.47it/s]Loading weights:  48%|████▊     | 152/320 [00:11<00:11, 14.72it/s]Loading weights:  48%|████▊     | 155/320 [00:11<00:11, 14.31it/s]Loading weights:  50%|████▉     | 159/320 [00:12<00:14, 11.44it/s]Loading weights:  51%|█████     | 162/320 [00:12<00:13, 11.79it/s]Loading weights:  53%|█████▎    | 170/320 [00:12<00:08, 16.69it/s]Loading weights:  54%|█████▍    | 172/320 [00:13<00:09, 15.42it/s]Loading weights:  54%|█████▍    | 174/320 [00:13<00:10, 13.49it/s]Loading weights:  57%|█████▋    | 181/320 [00:13<00:09, 15.04it/s]Loading weights:  58%|█████▊    | 187/320 [00:13<00:08, 16.58it/s]Loading weights:  61%|██████    | 194/320 [00:14<00:07, 15.97it/s]Loading weights:  61%|██████▏   | 196/320 [00:14<00:07, 15.76it/s]Loading weights:  62%|██████▏   | 198/320 [00:14<00:08, 14.39it/s]Loading weights:  63%|██████▎   | 201/320 [00:15<00:11, 10.12it/s]Loading weights:  64%|██████▍   | 204/320 [00:15<00:13,  8.73it/s]Loading weights:  68%|██████▊   | 216/320 [00:16<00:06, 15.18it/s]Loading weights:  69%|██████▉   | 220/320 [00:16<00:07, 14.07it/s]Loading weights:  71%|███████   | 226/320 [00:16<00:05, 17.91it/s]Loading weights:  73%|███████▎  | 234/320 [00:17<00:04, 17.29it/s]Loading weights:  74%|███████▍  | 237/320 [00:17<00:04, 17.20it/s]Loading weights:  75%|███████▌  | 240/320 [00:17<00:06, 12.53it/s]Loading weights:  78%|███████▊  | 251/320 [00:18<00:04, 16.98it/s]Loading weights:  79%|███████▉  | 254/320 [00:18<00:05, 12.26it/s]Loading weights:  81%|████████  | 259/320 [00:19<00:04, 15.12it/s]Loading weights:  83%|████████▎ | 265/320 [00:19<00:04, 11.80it/s]Loading weights:  86%|████████▌ | 274/320 [00:19<00:02, 17.99it/s]Loading weights:  87%|████████▋ | 278/320 [00:20<00:03, 13.72it/s]Loading weights:  89%|████████▉ | 284/320 [00:20<00:02, 17.25it/s]Loading weights:  91%|█████████ | 290/320 [00:20<00:01, 20.31it/s]Loading weights:  92%|█████████▏| 295/320 [00:20<00:01, 23.12it/s]Loading weights:  93%|█████████▎| 299/320 [00:21<00:01, 17.36it/s]Loading weights:  94%|█████████▍| 302/320 [00:21<00:01, 14.39it/s]Loading weights:  96%|█████████▌| 307/320 [00:22<00:00, 14.46it/s]Loading weights:  97%|█████████▋| 310/320 [00:22<00:00, 14.52it/s]Loading weights:  99%|█████████▉| 318/320 [00:22<00:00, 22.06it/s]Loading weights: 100%|██████████| 320/320 [00:22<00:00, 14.30it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+=== seed1100_base ===
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=137 m8=3 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=433 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=481 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=192 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=256 m8=4 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=272 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=350 m8=3 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=402 m8=3 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=334 m8=4 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=353 m8=5 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=159 m8=6 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=190 m8=5 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=426 m8=4 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=484 m8=3 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=169 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=131 m8=3 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=372 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=311 m8=3 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=295 m8=5 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=359 m8=4 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=144 m8=5 boxed=False
+=== seed1100_L21-20 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=206 m8=3 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=201 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=369 m8=4 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=502 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=317 m8=3 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=329 m8=4 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=209 m8=3 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=281 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=302 m8=6 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=400 m8=3 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=313 m8=3 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=253 m8=3 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=263 m8=7 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=410 m8=3 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=426 m8=4 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=452 m8=5 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=167 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=117 m8=7 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=453 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=295 m8=19 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=395 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=229 m8=5 boxed=False
+=== seed1100_L18-19 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=338 m8=5 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=386 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=274 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=253 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=244 m8=4 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=245 m8=7 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=437 m8=4 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=313 m8=4 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=374 m8=4 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=282 m8=4 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=270 m8=5 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=317 m8=4 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=187 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=127 m8=4 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=460 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=219 m8=4 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=194 m8=3 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=358 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=144 m8=5 boxed=False
+=== seed1100_L23-22 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=118 m8=137 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=106 m8=14 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=116 m8=26 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=138 m8=56 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=157 m8=92 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=192 m8=288 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=103 m8=139 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=162 m8=6 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=310 m8=205 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=194 m8=109 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=63 m8=325 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=202 m8=291 boxed=False
+[13/24] gsm8k-1391 tokens=353 hit_cap=False early=True first_rep=104 m8=249 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=248 m8=24 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=161 m8=94 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=281 m8=12 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=109 m8=311 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=172 m8=343 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=259 m8=172 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=291 m8=224 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=141 m8=64 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=178 m8=6 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=144 m8=108 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=142 m8=19 boxed=False
+=== seed2100_base ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=380 m8=4 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=151 m8=5 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=499 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=270 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=171 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=349 m8=3 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=166 m8=3 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=282 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=422 m8=3 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=165 m8=6 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=192 m8=4 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=373 m8=5 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=368 m8=4 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=194 m8=3 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=315 m8=4 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=198 m8=6 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=140 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=187 m8=5 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=231 m8=3 boxed=False
+=== seed2100_L21-20 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=417 m8=4 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=151 m8=4 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=270 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=171 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=248 m8=3 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=220 m8=4 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=282 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=376 m8=4 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=165 m8=5 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=458 m8=3 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=415 m8=4 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=192 m8=17 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=466 m8=3 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=232 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=147 m8=6 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=139 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=423 m8=3 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=213 m8=3 boxed=False
+=== seed2100_L18-19 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=359 m8=3 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=151 m8=4 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=499 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=270 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=171 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=118 m8=3 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=172 m8=8 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=222 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=286 m8=3 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=418 m8=3 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=396 m8=4 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=192 m8=4 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=381 m8=3 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=354 m8=3 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=331 m8=4 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=480 m8=3 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=136 m8=21 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=139 m8=4 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=238 m8=3 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=229 m8=3 boxed=False
+=== seed2100_L23-22 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=109 m8=56 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=135 m8=51 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=97 m8=49 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=94 m8=29 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=154 m8=122 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=158 m8=357 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=198 m8=7 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=239 m8=12 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=199 m8=142 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=247 m8=8 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=293 m8=12 boxed=False
+[12/24] math-871-b41a38370c21 tokens=28 hit_cap=False early=False first_rep=None m8=1 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=222 m8=30 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=248 m8=9 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=72 m8=443 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=190 m8=110 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=142 m8=95 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=166 m8=75 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=155 m8=42 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=229 m8=97 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=112 m8=66 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=125 m8=132 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=231 m8=21 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=161 m8=27 boxed=False
+=== seed3100_base ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=322 m8=3 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=341 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=314 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=372 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=180 m8=4 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=321 m8=3 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=256 m8=3 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=286 m8=5 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=219 m8=3 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=488 m8=3 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=417 m8=3 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=313 m8=6 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=348 m8=3 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=235 m8=4 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=344 m8=4 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=228 m8=3 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=468 m8=3 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=353 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=256 m8=4 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=324 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=306 m8=4 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=180 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=490 m8=3 boxed=False
+=== seed3100_L21-20 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=194 m8=4 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=254 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=460 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=251 m8=4 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=274 m8=3 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=172 m8=4 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=277 m8=3 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=298 m8=4 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=442 m8=4 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=180 m8=5 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=397 m8=3 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=323 m8=4 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=235 m8=4 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=317 m8=4 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=206 m8=4 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=469 m8=3 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=353 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=366 m8=4 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=400 m8=3 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=226 m8=8 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=160 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=287 m8=3 boxed=False
+=== seed3100_L18-19 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=117 m8=18 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=195 m8=3 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=472 m8=3 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=304 m8=3 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=364 m8=3 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=214 m8=5 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=236 m8=5 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=163 m8=6 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=504 m8=3 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[12/24] math-871-b41a38370c21 tokens=512 hit_cap=True early=True first_rep=373 m8=3 boxed=False
+[13/24] gsm8k-1391 tokens=512 hit_cap=True early=True first_rep=348 m8=3 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=235 m8=4 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=318 m8=4 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=94 m8=3 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=353 m8=3 boxed=False
+[19/24] gsm8k-1130 tokens=512 hit_cap=True early=True first_rep=467 m8=3 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=201 m8=4 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=119 m8=5 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=183 m8=3 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=False first_rep=None m8=2 boxed=False
+=== seed3100_L23-22 ===
+[1/24] gsm8k-212 tokens=512 hit_cap=True early=True first_rep=116 m8=28 boxed=False
+[2/24] gsm8k-88 tokens=512 hit_cap=True early=True first_rep=79 m8=206 boxed=False
+[3/24] gsm8k-157 tokens=512 hit_cap=True early=True first_rep=101 m8=357 boxed=False
+[4/24] gsm8k-135 tokens=512 hit_cap=True early=True first_rep=133 m8=147 boxed=False
+[5/24] math-47-4fff9c456c0b tokens=512 hit_cap=True early=True first_rep=127 m8=24 boxed=False
+[6/24] math-124-3e6c743cb95e tokens=512 hit_cap=True early=True first_rep=85 m8=430 boxed=False
+[7/24] math-159-01cad358328c tokens=512 hit_cap=True early=True first_rep=184 m8=85 boxed=False
+[8/24] math-133-aec13021b81a tokens=512 hit_cap=True early=True first_rep=173 m8=342 boxed=False
+[9/24] gsm8k-838 tokens=512 hit_cap=True early=True first_rep=201 m8=56 boxed=False
+[10/24] math-1000-ea3d9d817be5 tokens=512 hit_cap=True early=True first_rep=199 m8=19 boxed=False
+[11/24] gsm8k-477 tokens=512 hit_cap=True early=True first_rep=84 m8=64 boxed=False
+[12/24] math-871-b41a38370c21 tokens=53 hit_cap=False early=False first_rep=None m8=1 boxed=False
+[13/24] gsm8k-1391 tokens=204 hit_cap=False early=True first_rep=123 m8=29 boxed=False
+[14/24] math-1298-38469b0f860c tokens=512 hit_cap=True early=True first_rep=258 m8=39 boxed=False
+[15/24] gsm8k-1191 tokens=512 hit_cap=True early=True first_rep=146 m8=211 boxed=False
+[16/24] math-946-6b2d2a35d32c tokens=512 hit_cap=True early=True first_rep=202 m8=106 boxed=False
+[17/24] gsm8k-567 tokens=512 hit_cap=True early=True first_rep=189 m8=67 boxed=False
+[18/24] math-1270-3ae55f5c7732 tokens=512 hit_cap=True early=True first_rep=213 m8=18 boxed=False
+[19/24] gsm8k-1130 tokens=371 hit_cap=False early=True first_rep=164 m8=207 boxed=False
+[20/24] math-873-8876dde82f2f tokens=512 hit_cap=True early=True first_rep=316 m8=68 boxed=False
+[21/24] gsm8k-343 tokens=512 hit_cap=True early=True first_rep=133 m8=26 boxed=False
+[22/24] math-219-75d8244a71d3 tokens=512 hit_cap=True early=True first_rep=180 m8=8 boxed=False
+[23/24] gsm8k-1286 tokens=512 hit_cap=True early=True first_rep=209 m8=66 boxed=False
+[24/24] math-1256-f3cae558b985 tokens=512 hit_cap=True early=True first_rep=442 m8=6 boxed=False

@@ -9,6 +9,15 @@ from typing import Iterable
 
 
 BOXED_RE = re.compile(r"\\boxed\s*\{")
+THINK_CLOSE = "</think>"
+
+# Metrics versions (GenMetrics.boxed_version):
+#   1 = legacy: has_boxed matched ANY `\boxed{` in the text. In practice this is almost
+#       always an empty `\boxed{}` the model echoes from the prompt's formatting
+#       instruction while thinking, so it is not an answer signal. Old saved rows keep
+#       these values (they load with the default of 1) and old reports are not recomputed.
+#   2 = has_boxed is True only for a NON-EMPTY `\boxed{...}` after `</think>`.
+BOXED_VERSION = 2
 
 
 @dataclass
@@ -20,6 +29,7 @@ class GenMetrics:
     early_repeat: bool
     finished_clean: bool
     first_repeat_at: int | None = None
+    boxed_version: int = 1  # rows saved before the fix lack this field -> legacy (1)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -50,8 +60,30 @@ def first_ngram_repeat_at(token_ids: list[int], n: int = 8, threshold: int = 3) 
     return None
 
 
-def has_boxed(text: str) -> bool:
-    return bool(BOXED_RE.search(text))
+def boxed_contents(text: str) -> list[str]:
+    """Contents of every `\\boxed{...}` in `text` (brace-matched; unclosed ones skipped)."""
+    out = []
+    for m in BOXED_RE.finditer(text):
+        i, depth = m.end(), 1
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        if depth == 0:
+            out.append(text[m.end(): i - 1])
+    return out
+
+
+def has_boxed(text: str, require_think_close: bool = True) -> bool:
+    """True iff the model produced a non-empty `\\boxed{...}` as its answer.
+
+    Only text after `</think>` counts: boxed mentions inside the reasoning are usually the
+    model restating the prompt's format ("final answer in \\boxed{}"), not an answer.
+    """
+    if require_think_close:
+        if THINK_CLOSE not in text:
+            return False
+        text = text.rsplit(THINK_CLOSE, 1)[1]
+    return any(c.strip() for c in boxed_contents(text))
 
 
 def score_generation(
@@ -74,6 +106,7 @@ def score_generation(
         early_repeat=early,
         finished_clean=finished_clean,
         first_repeat_at=first_at,
+        boxed_version=BOXED_VERSION,
     )
 
 

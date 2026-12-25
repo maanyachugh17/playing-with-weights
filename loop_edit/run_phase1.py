@@ -16,7 +16,7 @@ from .activations import (
     collect_early_late_from_generations,
     mlp_write_along_u,
 )
-from .data import build_splits, save_jsonl
+from .data import build_splits, load_jsonl, save_jsonl
 from .edit import (
     apply_edit_to_model,
     closure_direction,
@@ -48,20 +48,31 @@ def candidate_score(summary: dict) -> float:
 
 
 def run(args: argparse.Namespace) -> dict:
+    global RESULTS
+    if args.out_dir:
+        RESULTS = ROOT / "results" / args.out_dir
     RESULTS.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
     from .generate import resolve_device
 
     device = resolve_device(args.device)
 
-    splits = build_splits(
-        n_diagnose=args.n_diagnose,
-        n_sweep=args.n_sweep,
-        n_smoke=args.n_smoke,
-        seed=args.seed,
-    )
-    for name, rows in splits.items():
-        save_jsonl(RESULTS / f"split_{name}.jsonl", rows)
+    if args.splits_from:
+        # reuse an existing run's prompt files verbatim (e.g. for a cross-model replication)
+        import shutil
+        src = ROOT / "results" / args.splits_from
+        for f in src.glob("split_*.jsonl"):
+            shutil.copy(f, RESULTS / f.name)
+        splits = {f.stem[len("split_"):]: load_jsonl(f) for f in sorted(RESULTS.glob("split_*.jsonl"))}
+    else:
+        splits = build_splits(
+            n_diagnose=args.n_diagnose,
+            n_sweep=args.n_sweep,
+            n_smoke=args.n_smoke,
+            seed=args.seed,
+        )
+        for name, rows in splits.items():
+            save_jsonl(RESULTS / f"split_{name}.jsonl", rows)
 
     print(f"Loading {args.model} on {device}...", flush=True)
     model, tok = load_model_and_tokenizer(args.model, device=device)
@@ -70,8 +81,6 @@ def run(args: argparse.Namespace) -> dict:
     print("=== Diagnose on practice prompts ===", flush=True)
     diag_path = RESULTS / "diagnose_generations.jsonl"
     if args.reuse_diagnose and diag_path.exists():
-        from .data import load_jsonl
-
         diag_rows = load_jsonl(diag_path)
         print(f"Reusing {len(diag_rows)} diagnose generations", flush=True)
     else:
@@ -163,6 +172,10 @@ def run(args: argparse.Namespace) -> dict:
         **{f"u_layer_{L}": u_all[L] for L in sorted(u_all)},
         **{f"s_layer_{L}": s_by_layer[L] for L in s_by_layer},
     )
+
+    if args.stop_after_directions:
+        print("Stopping after directions (--stop-after-directions).", flush=True)
+        return {"stopped_after": "directions", "layers": edit_layer_candidates}
 
     # --- 5. Sweep ---
     print("=== Sweep α / k / layer-sets ===", flush=True)
@@ -327,6 +340,9 @@ def main():
     p = argparse.ArgumentParser(description="Derive our own Qwen thinking-loop weight edit")
     p.add_argument("--model", default="Qwen/Qwen3.5-0.8B")
     p.add_argument("--device", default="auto")
+    p.add_argument("--out-dir", default=None, help="subdir of loop_edit/results/ for outputs")
+    p.add_argument("--splits-from", default=None, help="subdir of loop_edit/results/ whose split_*.jsonl to reuse")
+    p.add_argument("--stop-after-directions", action="store_true")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--n-diagnose", type=int, default=20)
     p.add_argument("--n-sweep", type=int, default=8)

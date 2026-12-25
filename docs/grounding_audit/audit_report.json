@@ -1,0 +1,106 @@
+{
+ "test": {
+  "judge_score_delta": {
+   "observed_delta": 0.023512320864731172,
+   "ci_low": -0.01645129616923729,
+   "ci_high": 0.06430151878391696,
+   "significant": false
+  },
+  "correctness_delta": {
+   "observed_delta": 0.0,
+   "ci_low": -0.028368794326241134,
+   "ci_high": 0.028368794326241134,
+   "significant": false
+  },
+  "hedge_rate_delta": {
+   "observed_delta": 0.0070921985815602835,
+   "ci_low": -0.014184397163120567,
+   "ci_high": 0.028368794326241134,
+   "significant": false
+  },
+  "distractor_rate_delta": {
+   "observed_delta": 0.02127659574468085,
+   "ci_low": -0.014184397163120567,
+   "ci_high": 0.05673758865248227,
+   "significant": false
+  }
+ },
+ "holdout": {
+  "judge_score_delta": {
+   "observed_delta": -0.003974767323019998,
+   "ci_low": -0.046417320525706865,
+   "ci_high": 0.038709975649040544,
+   "significant": false
+  },
+  "correctness_delta": {
+   "observed_delta": -0.006666666666666667,
+   "ci_low": -0.03333333333333333,
+   "ci_high": 0.013333333333333334,
+   "significant": false
+  },
+  "hedge_rate_delta": {
+   "observed_delta": -0.006666666666666667,
+   "ci_low": -0.03333333333333333,
+   "ci_high": 0.013333333333333334,
+   "significant": false
+  },
+  "distractor_rate_delta": {
+   "observed_delta": 0.006666666666666667,
+   "ci_low": -0.013333333333333334,
+   "ci_high": 0.02683333333333091,
+   "significant": false
+  }
+ },
+ "random_direction_control": {
+  "judge_score_deltas_by_seed": [
+   0.04651822334166829,
+   -0.007538846498257978,
+   0.0027608924508059933
+  ],
+  "correctness_deltas_by_seed": [
+   0.0425531914893617,
+   0.014184397163120567,
+   0.0070921985815602835
+  ]
+ },
+ "random_columns_control": {
+  "judge_score_deltas_by_seed": [
+   -0.01946628614416659,
+   0.0016991914678316255,
+   0.01695883999825541
+  ],
+  "correctness_deltas_by_seed": [
+   0.0,
+   -0.0070921985815602835,
+   0.014184397163120567
+  ]
+ },
+ "verdict": "NO RELIABLE EFFECT: judge score improvement is not statistically significant on held-out data.",
+ "sweep_winner": {
+  "layers": [
+   13,
+   11
+  ],
+  "alpha": 12,
+  "k": 64,
+  "mean_judge_score": 0.3604978755217112,
+  "delta_vs_baseline": 0.014548266235965723
+ },
+ "n": {
+  "diagnose": 84,
+  "sweep": 96,
+  "test": 141,
+  "holdout": 150
+ },
+ "control_comparison": {
+  "n_controls": 6,
+  "winner_judge_delta": 0.023512320864731172,
+  "control_judge_delta_max": 0.04651822334166829,
+  "control_judge_delta_mean": 0.0068220024360227905,
+  "winner_beats_all_controls_on_judge": false,
+  "winner_correctness_delta": 0.0,
+  "control_correctness_delta_max": 0.0425531914893617,
+  "control_correctness_delta_mean": 0.011820330969267137,
+  "winner_beats_all_controls_on_correctness": false
+ }
+}

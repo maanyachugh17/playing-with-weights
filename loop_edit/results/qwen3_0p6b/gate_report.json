@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "n": 24,
+  "early_repeat_rate": 0.625,
+  "hit_cap_rate": 1.0,
+  "frac_max8_ge4": 0.375,
+  "mean_log1p_max8": 1.3913055552853482,
+  "mean_max8": 3.1666666666666665,
+  "gate_passed": true
+}

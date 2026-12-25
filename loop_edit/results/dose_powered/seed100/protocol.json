@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "device": "cpu",
+  "max_new": 512,
+  "k": 64,
+  "seed": 100,
+  "rand_seed": 7,
+  "n_prompts": 24,
+  "sweep_file": "split_sweep24.jsonl",
+  "directions": "/home/user/playing-with-weights/loop_edit/results/sweep24/directions.npz",
+  "configs": [
+    "u_L23-22_a4",
+    "u_L23-22_a8",
+    "rand_L23-22_a4",
+    "rand_L23-22_a8"
+  ],
+  "torch": "2.16.0+cu132"
+}

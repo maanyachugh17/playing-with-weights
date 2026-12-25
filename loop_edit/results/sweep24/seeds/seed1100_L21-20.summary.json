@@ -1,0 +1,1 @@
+{"n": 24, "hit_cap_rate": 1.0, "early_repeat_rate": 0.9166666666666666, "boxed_rate": 0.0, "finished_clean_rate": 0.0, "mean_tokens": 512.0, "mean_max_8gram": 4.416666666666667, "mean_first_repeat_at": 313.1363636363636, "no_repeat_rate": 0.08333333333333333, "math_verify_rate": 0.0, "n_graded": 1}
