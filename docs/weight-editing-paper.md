@@ -11,7 +11,7 @@
 
 Small reasoning models often fail by repeating text until they hit a token limit. Prior work showed that an agent-written rank-one edit of MLP `down_proj` weights (Astra) and a closed-form rule in the same family (CLC-sel) can reduce thinking-mode loops on Qwen3.5-0.8B. Separately, Deletion Tuning shows that learning which gate-projection weights to zero can match much heavier post-training. We re-derive both classes of intervention from **our own** generations and a **short** mask train—without copying published edited tensors into the discovery loop.
 
-On a CPU smoke protocol (thinking on, max 512–1024 new tokens, no early-stop during selection/eval), a difference-of-means direction from early vs late windows of our generations localizes strongest residual change at late layers, but **selection on held-out practice prefers layers 21 and 20** with strength α = 8 and k = 64 columns per layer. That candidate beats the unedited base on loop metrics in the 8-problem sweep (early-repeat rate 0.875 vs 1.0; no-repeat rate 0.125 vs 0.0). Editing the gap-top layers 23/22 at the same α/k *worsens* tight 8-gram loops—evidence that localization ≠ edit selection. We also re-smoke the frozen edit on an **Intel Arc 140V XPU** host at max-new 4096: hit-caps stay near 1.0 and the edit does **not** beat base on the composite smoke score under that longer budget—honest negative at the longer horizon. A reduced-steps Deletion Tuning run on Qwen2.5-0.5B produces our own compressed `gate_proj` mask in the upstream packbits+zstd format; we report deleted fraction, train cost, and base vs masked behavior under the same honesty constraints. Full MATH-500 and paper-parity GRPO are out of scope.
+On a CPU smoke protocol (thinking on, max 512–1024 new tokens, no early-stop during selection/eval), a difference-of-means direction from early vs late windows of our generations localizes strongest residual change at late layers, but **selection on held-out practice prefers layers 21 and 20** with strength α = 8 and k = 64 columns per layer. That candidate beats the unedited base on loop metrics in the 8-problem sweep (early-repeat rate 0.875 vs 1.0; no-repeat rate 0.125 vs 0.0). Editing the gap-top layers 23/22 at the same α/k *worsens* tight 8-gram loops—evidence that localization ≠ edit selection. We also re-smoke the frozen edit on an **Intel Arc 140V XPU** host at max-new 4096: hit-caps stay near 1.0 and the edit does **not** beat base on the composite smoke score under that longer budget—honest negative at the longer horizon. A paired reanalysis of the smoke generations (§5.4.1) finds that none of the smoke differences—including boxed rate—is statistically distinguishable from zero at n = 25, and that the boxed-rate metric is dominated by empty `\boxed{}` mentions inside unfinished reasoning. A reduced-steps Deletion Tuning run on Qwen2.5-0.5B produces our own compressed `gate_proj` mask in the upstream packbits+zstd format; we report deleted fraction, train cost, and base vs masked behavior under the same honesty constraints. Full MATH-500 and paper-parity GRPO are out of scope.
 
 ---
 
@@ -163,11 +163,29 @@ Same frozen edit (L21–20, α=8, k=64) and the same 25 held-out GSM8K prompts /
 | Mean first-repeat | 347.3 | **378.2** |
 | Mean max 8-gram | **35.9** | 41.0 |
 | Mean tokens | **3994.6** | 4096.0 |
-| Boxed rate | **0.40** | 0.32 |
-| Math-verify (graded subset) | 0.00 (10 graded) | 0.00 (8 graded) |
+| Boxed rate (regex anywhere in text; see §5.4.1) | **0.40** | 0.32 |
+| Non-empty `\boxed{…}` | 2 | 1 |
+| Completed before the cap | 1 | 0 |
+| Math-verify, re-graded (graded subset)† | 0.20 (2 of 10 graded) | 0.125 (1 of 8 graded) |
 | `beats_base` (code composite) | — | **false** |
 
-Under the 1024-token CPU cap the edit **beats base** on the composite criteria (`beats_base: true`). At the 4096-token XPU budget, hit-caps remain near **1.0**, no-repeat stays **0**, boxed falls (0.40→0.32), and mean max-8-gram rises; the only favorable movement is a later mean first-repeat (347→378). That is an honest **null/negative** at the longer horizon—not a claim that the edit “fails forever,” but evidence that the CPU win does not automatically scale when generations are allowed to run four times longer. These are still not MATH-500 claims.
+Under the 1024-token CPU cap the edit **beats base** on the composite criteria (`beats_base: true`); only aggregates are committed for the CPU run, so no paired test is possible, and the base and edited boxed-rate intervals (5/25 vs 6/25; Wilson 95% 0.09–0.39 vs 0.11–0.43) overlap almost entirely. At the 4096-token XPU budget, hit-caps remain near **1.0**, no-repeat stays **0**, boxed falls (0.40→0.32), and mean max-8-gram rises; the only favorable movement is a later mean first-repeat (347→378). That is an honest **null/negative** at the longer horizon—not a claim that the edit “fails forever,” but evidence that the CPU win does not automatically scale when generations are allowed to run four times longer. These are still not MATH-500 claims.
+
+† The committed `smoke_report_gpu.json` reports math-verify = 0.00 for both arms. Re-grading the committed generations with the repo's own `summarize_rows` (math-verify 0.9.0), and independently with a normalised string comparison, gives 2 correct (base: `gsm8k-291`, `gsm8k-34`) and 1 correct (edited: `gsm8k-14`). The number graded (10 / 8) matches; only the verification step differs, so the earlier 0.00 most likely reflects a grader/environment difference on the XPU host (cause unconfirmed). The report file is unchanged; the re-graded values are used here.
+
+#### 5.4.1 Paired reanalysis and metric validity
+
+We re-scored the committed XPU generations (`loop_edit/reanalyze_boxed.py`, `results/boxed_reanalysis.json`; no new model runs; details in `docs/boxed-rate-reanalysis.md`). Base and edited runs use identical prompts, so every comparison is paired.
+
+| Metric (\(n=25\) pairs) | Base | Edited | Paired difference | Test |
+| --- | ---: | ---: | --- | --- |
+| Boxed rate (regex anywhere) | 10 | 8 | −0.08, 95% CI [−0.20, 0.00] | exact McNemar \(p=0.50\) (2 vs 0 discordant) |
+| Non-empty boxed / correct last box | 2 | 1 | −0.04, CI [−0.16, +0.08] | exact McNemar \(p=1.0\) |
+| Completed before cap | 1 | 0 | −0.04, CI [−0.12, 0.00] | exact McNemar \(p=1.0\) |
+| Mean first-repeat index | 347.3 | 378.2 | +30.9, CI [−64, +124] | sign-flip \(p=0.54\) |
+| Mean max 8-gram count | 35.9 | 41.0 | +5.1, CI [−6.9, +17.3] | sign-flip \(p=0.44\) |
+
+No difference excludes zero. The boxed-rate metric is also not measuring answers: `has_boxed` is a regex over the whole generation, 24/25 base and 25/25 edited generations hit the cap while still reasoning, and **8 of the 10 base and 7 of the 8 edited “boxed” hits are an empty `\boxed{}`**—the model writing the answer format into its reasoning. The only generation that finished before the cap is a base one (`gsm8k-34`, 1,562 tokens, correct); the code’s `finished_clean` scores it 0 because it also trips the 8-gram repeat flag, so we report completion separately here instead of changing the metric. On power: if the true boxed-rate gap equalled the observed 0.40 → 0.32 (Cohen’s \(h=0.167\)), an unpaired comparison needs ≈282 problems per arm (≈96 pairs paired at the observed discordance); at \(n=25\) per arm only an absolute drop of about 0.25 from a 0.40 baseline is detectable. Because the metric is dominated by format-mention noise, more samples would mostly tighten an estimate of the wrong quantity; non-empty boxed answers and completion rate are the better primary metrics going forward.
 
 ### 5.5 Deletion Tuning (our mask)
 
@@ -202,13 +220,15 @@ Released Jacklu0831 masks were **not** used to choose the train.
 
 **Deletion Tuning.** Without GPU verl, we could not match paper GRPO. Our delivered mask is a sparse Wanda-style delete on `gate_proj` calibrated on our GSM8K forwards (0.021% of model weights). On a 16-problem probe the masked model did **not** beat base reward—honest negative/null under this protocol. The artifact still demonstrates end-to-end “our mask” export in the upstream bitmap format.
 
-**Sample sizes.** Diagnose 20 / sweep 8 / smoke 25. Scores are noisy; the layer-set qualitative pattern (23/22 harmful, 21/20 helpful at α=8) is the robust takeaway.
+**Boxed rate and grading.** Boxed rate (regex anywhere) is a weak metric for a model that rarely finishes: it counts empty `\boxed{}` mentions inside reasoning (§5.4.1), and differences of 0.04–0.08 at \(n=25\) are far below the ≈0.25 detectable effect. We therefore make no claim that the edit changes boxed rate in either direction. The committed XPU math-verify row (0.00) did not reproduce when the same generations were re-graded (§5.4); we report the re-graded values and flag the original as unverified.
+
+**Sample sizes.** Diagnose 20 / sweep 8 / smoke 25. Scores are noisy, and paired tests on the smoke set exclude no difference from zero (§5.4.1); the layer-set qualitative pattern (23/22 harmful, 21/20 helpful at α=8) is the robust takeaway.
 
 ---
 
 ## 7. Conclusion
 
-We derived a thinking-loop weight edit and a deletion mask from our own rollouts and a short train. The frozen loop edit is **`down_proj` on layers 21 and 20, α=8, k=64`**, selected because it beat base on uncapped-repeat sweep metrics while the gap-top layers 23/22 did not. Deletion Tuning yields our own packbits mask with reported delete fraction and tiny-set behavior. The central methodological point stands: **measure your edit; do not paste a published tensor into the discovery loop.**
+We derived a thinking-loop weight edit and a deletion mask from our own rollouts and a short train. The frozen loop edit is **`down_proj` on layers 21 and 20, α=8, k=64`**, selected because it beat base on uncapped-repeat sweep metrics while the gap-top layers 23/22 did not. Paired analysis of the 25-problem smoke set shows no base-vs-edited difference distinguishable from zero (§5.4.1), so we claim only the sweep-level selection result and the 23/22-vs-21/20 contrast, not an improvement in loop closure or boxed-answer rate. Deletion Tuning yields our own packbits mask with reported delete fraction and tiny-set behavior. The central methodological point stands: **measure your edit; do not paste a published tensor into the discovery loop.**
 
 ---
 
@@ -221,6 +241,7 @@ We derived a thinking-loop weight edit and a deletion mask from our own rollouts
 - Frozen spec: `loop_edit/results/frozen_edit.json`
 - Smoke (CPU): `loop_edit/results/smoke_report.json` / `smoke_report_cpu.json`
 - Smoke (XPU / Arc, max-new 4096): `loop_edit/results/smoke_report_gpu.json`
+- Paired boxed-rate reanalysis: `loop_edit/reanalyze_boxed.py`, `loop_edit/results/boxed_reanalysis.json`, `docs/boxed-rate-reanalysis.md`
 
 ## Appendix B — Deletion-tuning artifacts
 
@@ -235,5 +256,6 @@ PYTHONPATH=weight-edits python -m loop_edit.run_phase1 --reuse-diagnose ...
 PYTHONPATH=weight-edits python -m loop_edit.sweep_layers --alpha 8 --k 64 --max-new 512
 PYTHONPATH=weight-edits python -m loop_edit.smoke_eval --max-new 1024
 python -m loop_edit.smoke_eval --device xpu --max-new 4096 --resume
+python -m loop_edit.reanalyze_boxed   # re-scores committed XPU generations; no model run
 python weight-edits/deletion_tuning/train_mask.py --model Qwen/Qwen2.5-0.5B --steps 20
 ```

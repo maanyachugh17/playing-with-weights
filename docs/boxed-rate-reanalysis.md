@@ -1,6 +1,6 @@
 # Boxed-rate reanalysis of the frozen loop edit
 
-**Scope.** Re-scores the committed per-example XPU smoke generations (Qwen3.5-0.8B, frozen edit L21-20, α=8, k=64, `max-new=4096`, n=25 GSM8K prompts, base vs edited on identical prompts) with paired statistics. No model was run. Reproduce with `python -m loop_edit.reanalyze_boxed` → `loop_edit/results/boxed_reanalysis.json`. This note does **not** edit `weight-editing-paper.md`; the suggested paper changes are at the end.
+**Scope.** Re-scores the committed per-example XPU smoke generations (Qwen3.5-0.8B, frozen edit L21-20, α=8, k=64, `max-new=4096`, n=25 GSM8K prompts, base vs edited on identical prompts) with paired statistics. No model was run. Reproduce with `python -m loop_edit.reanalyze_boxed` → `loop_edit/results/boxed_reanalysis.json`. The resulting paper changes are listed at the end (§6).
 
 ## 1. Headline: the boxed-rate difference is not distinguishable from zero
 
@@ -46,12 +46,12 @@ None excludes zero. The "later first-repeat" movement the paper calls the only f
 
 If the true boxed-rate gap equalled the observed 0.40 → 0.32 (Cohen's h = 0.167): unpaired needs **≈282 problems per arm**; a paired McNemar design at the observed 8% discordance needs **≈96 pairs**. At n=25 per arm, an unpaired comparison from a 0.40 baseline can only detect an absolute drop of about **0.25**. The observed gap is itself one noisy draw, so these are "if it were real" figures, not a verdict. Because `has_boxed` is dominated by format-mention noise (§2), more samples of this metric would mostly buy a more precise estimate of the wrong quantity.
 
-## 6. Suggested paper changes (not applied)
+## 6. Paper changes (applied in `weight-editing-paper.md`)
 
 1. Replace boxed rate as a headline metric with **non-empty boxed answer** and **completed-before-cap** rate, or report boxed rate only alongside its empty-box fraction.
 2. Report paired CIs / exact McNemar for every base-vs-edited comparison; drop language implying improvement on boxed rate (CPU 0.20 → 0.24) or first-repeat.
 3. Fix or re-run grading for the GPU smoke table before quoting math-verify (§3), and state that the one completed-and-correct generation belongs to base.
-4. Fix `finished_clean` so a completed, boxed generation is not zeroed by an incidental 8-gram repeat, or report completion separately.
+4. Report completion separately (done in §5.4/§5.4.1). `finished_clean` itself was **not** changed in `metrics.py`, so existing reports stay comparable; it still zeroes a completed, boxed generation that also trips the 8-gram flag.
 5. Keep the existing honest framing ("null/negative at the longer horizon"); this analysis supports it and shows the CPU "beats base" result is not distinguishable from noise on boxed rate either.
 
 ## Caveats
